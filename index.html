@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Thi Cuối Học Kỳ I – Tiếng Anh 8 (Global Success)</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-border: #22c55e;
+      --ok-text: #15803d;
+      --err-bg: #fee2e2;
+      --err-border: #ef4444;
+      --err-text: #b91c1c;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .container { max-width: 900px; margin: 0 auto; padding: 16px; }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 20px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+    header p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+
+    /* Home screen */
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .test-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .test-card h3 { margin: 6px 0; font-size: 1.15rem; color: #0f172a; }
+    .test-card p { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .badge-new { background: #e0f2fe; color: #0369a1; }
+    .badge-done { background: var(--ok-bg); color: var(--ok-text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-back { background: #475569; width: auto; padding: 8px 14px; font-size: 0.9rem; }
+    .btn-back:hover { background: #334155; }
+    .btn-review { background: #059669; }
+    .btn-review:hover { background: #047857; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,255,255,0.97);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .pill { background: #eff6ff; color: var(--primary); padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; }
+
+    /* Summary Card matching screenshot */
+    .summary-box {
+      background: #f8fafc;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.08);
+    }
+    .summary-top {
+      text-align: center;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    .summary-label { font-size: 0.85rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; }
+    .summary-score { font-size: 2.2rem; font-weight: 800; color: #1d4ed8; margin: 2px 0; }
+    .summary-sub { font-size: 0.98rem; font-weight: 700; color: #0f172a; }
+    .summary-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e293b;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .chip-group-title { font-weight: 700; font-size: 0.95rem; margin: 10px 0 8px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .chip-ok {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .chip-err {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Sections & Questions */
+    .part-title {
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      font-size: 1rem;
+    }
+    .audio-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin: 14px 0 10px;
+    }
+    .audio-card audio { width: 100%; margin-top: 8px; height: 40px; }
+    .passage-card {
+      background: #fff;
+      border: 1px solid #94a3b8;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0 10px;
+      font-size: 0.94rem;
+      white-space: pre-line;
+    }
+    .sign-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      border: 3px solid #dc2626;
+      border-radius: 12px;
+      padding: 10px 18px;
+      margin: 8px 0;
+      background: #fff;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .notice-card {
+      background: #fefce8;
+      border: 1.5px dashed #ca8a04;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 11px;
+    }
+    .q-card.is-ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .q-card.is-err { background: var(--err-bg); border-color: var(--err-border); }
+
+    .q-title { font-weight: 600; margin-bottom: 9px; white-space: pre-line; font-size: 0.96rem; }
+    .opt-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+    .opt-item:hover { background: #f8fafc; }
+    .opt-item input[type="radio"] { margin-top: 4px; accent-color: var(--primary); }
+    .opt-item.right-ans { background: #bbf7d0 !important; border-color: #16a34a !important; font-weight: 700; }
+    .opt-item.wrong-ans { background: #fecaca !important; border-color: #dc2626 !important; text-decoration: line-through; }
+
+    .fill-input {
+      width: 100%;
+      max-width: 300px;
+      padding: 9px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .fill-input:focus { outline: none; border-color: var(--primary); }
+
+    .exp-box {
+      margin-top: 9px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 6px;
+      border-left: 3px solid #334155;
+      font-size: 0.88rem;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>LUYỆN THI CUỐI HỌC KỲ I – TIẾNG ANH 8</h1>
+    <p>Global Success • Bộ 5 Đề Chuẩn Form 2026 (Tích hợp 2 bài nghe mỗi đề)</p>
+  </header>
+
+  <!-- HOME -->
+  <div id="home-screen">
+    <div style="background:#fff; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:14px; font-size:0.9rem;">
+      📌 <strong>Hướng dẫn:</strong> Chọn 1 đề bên dưới để làm bài. Mỗi đề gồm <strong>2 bài nghe</strong> (Listening 1 trắc nghiệm, Listening 2 điền từ) và phần <strong>Ngôn ngữ & Đọc hiểu</strong>. Mỗi đề chỉ được làm <strong>01 lần duy nhất</strong>.
+    </div>
+    <div class="test-grid" id="test-list"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-screen" class="hidden">
+    <div class="topbar">
+      <button class="btn btn-back" onclick="backHome()">← Danh sách đề</button>
+      <strong id="topbar-title" style="color:#1e3a8a;">Đề số 1</strong>
+      <span class="pill" id="topbar-progress">Đã làm: 0/50</span>
+    </div>
+
+    <div id="summary-container" class="hidden"></div>
+    <div id="questions-container"></div>
+
+    <div id="submit-wrapper" style="margin: 22px 0 40px;">
+      <button class="btn" style="padding:14px; font-size:1.05rem;" onclick="handleSubmit()">NỘP BÀI VÀ XEM KẾT QUẢ CHI TIẾT</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "eng8_hk1_luyenthi2_v1";
+
+const TESTS = [
+  // ==================== ĐỀ SỐ 1 (50 câu) ====================
+  {
+    id: 1,
+    title: "Đề số 1",
+    desc: "50 câu (60 phút) • Chủ đề: Các dân tộc Việt Nam & Lễ hội Cồng chiêng",
+    blocks: [
+      { type: "part", title: "PART I. LISTENING (Questions 1 – 10)" },
+      {
+        type: "audio",
+        title: "Listening 1 (Questions 1 – 5): Listen to a conversation between Mai and Ben about a school trip.",
+        file: "DE 1 LISTENING 1.wav",
+        transcript: "Ben: Hi, Mai. Did you do anything interesting last weekend?\nMai: Yes, I did. My class visited the Viet Nam Museum of Ethnology in Ha Noi.\nBen: Sounds great! How did you get there?\nMai: We went by bus. It took about forty minutes from our school.\nBen: And what did you see at the museum?\nMai: There was an exhibition of traditional costumes from many ethnic groups. I liked the Hmong costumes best. They are very colourful, and the Hmong women weave the cloth by hand.\nBen: Wow! Did you see any houses?\nMai: Yes. Outside the museum, there are real houses of different groups, for example, a Tay stilt house and a Ba Na communal house. The communal house was the most impressive. It's very tall and has a sharp roof.\nBen: I'd love to see it. Will you go there with me?\nMai: Sure! Let's go together next Sunday.\nBen: Great. Thanks, Mai!"
+      },
+      { num: 1, kind: "mcq", q: "1. How did Mai's class get to the museum?", opts: ["A. By bike", "B. By bus", "C. By taxi", "D. By train"], ans: 1, exp: "Mai nói: 'We went by bus. It took about forty minutes from our school.'" },
+      { num: 2, kind: "mcq", q: "2. What did Mai like best at the exhibition?", opts: ["A. The Tay stilt house", "B. The Ba Na gongs", "C. The Hmong costumes", "D. The folk poems"], ans: 2, exp: "Mai nói: 'I liked the Hmong costumes best.'" },
+      { num: 3, kind: "mcq", q: "3. How do Hmong women make their cloth?", opts: ["A. By hand", "B. By machine", "C. They buy it in a shop", "D. They order it online"], ans: 0, exp: "Trong bài nghe: '...and the Hmong women weave the cloth by hand.'" },
+      { num: 4, kind: "mcq", q: "4. Which house did Mai find the most impressive?", opts: ["A. A Kinh house", "B. An Ede long house", "C. A Tay stilt house", "D. A Ba Na communal house"], ans: 3, exp: "Mai nói: 'The communal house was the most impressive.'" },
+      { num: 5, kind: "mcq", q: "5. What will Ben and Mai do next Sunday?", opts: ["A. Join a gong festival", "B. Visit Mai's grandparents", "C. Go to the museum together", "D. Cook five-coloured sticky rice"], ans: 2, exp: "Ben hỏi đi bảo tàng cùng không và Mai đáp: 'Sure! Let's go together next Sunday.'" },
+
+      {
+        type: "audio",
+        title: "Listening 2 (Questions 6 – 10): Listen and complete the notes. Write ONE WORD or A NUMBER in each blank.",
+        file: "DE 1 LISTENING 2.wav",
+        transcript: "Hello, everyone. Today I'd like to tell you about the Gong Festival, a famous event of the peoples in the Central Highlands. It is usually held in spring, when the farmers have more free time. At the festival, people from ethnic groups such as the Ede and the Ba Na play gongs together around a big fire. The performers wear colourful costumes, and they dance to the gong music. Visitors can also taste local specialties and watch folk performances. Gongs are very important to the people there because they play a role in many ceremonies. In 2005, UNESCO recognized the Space of Gong Culture as a heritage of humanity. If you visit the Central Highlands, you should not miss this festival."
+      },
+      { num: 6, kind: "fill", q: "6. Season: The festival is usually held in ____________.", accept: ["spring"], displayAns: "spring", exp: "Trong bài nghe: 'It is usually held in spring...'" },
+      { num: 7, kind: "fill", q: "7. Place: People play gongs around a big ____________.", accept: ["fire"], displayAns: "fire", exp: "Trong bài nghe: '...play gongs together around a big fire.'" },
+      { num: 8, kind: "fill", q: "8. Clothes: The performers wear colourful ____________.", accept: ["costumes"], displayAns: "costumes", exp: "Trong bài nghe: 'The performers wear colourful costumes...'" },
+      { num: 9, kind: "fill", q: "9. Food: Visitors can taste local ____________.", accept: ["specialties", "specialities"], displayAns: "specialties", exp: "Trong bài nghe: 'Visitors can also taste local specialties...'" },
+      { num: 10, kind: "fill", q: "10. History: In ____________, UNESCO recognized the Space of Gong Culture.", accept: ["2005"], displayAns: "2005", exp: "Trong bài nghe: 'In 2005, UNESCO recognized the Space of Gong Culture...'" },
+
+      { type: "part", title: "PART II. LANGUAGE FOCUS & READING (Questions 11 – 50)" },
+      { num: 11, kind: "mcq", q: "11. Pronunciation – Choose the word whose underlined part differs in pronunciation:", opts: ["A. kite", "B. school", "C. gong", "D. key"], ans: 2, exp: "gong phát âm là /ɡ/; kite, school, key phát âm là /k/." },
+      { num: 12, kind: "mcq", q: "12. Pronunciation – Choose the word whose underlined part differs in pronunciation:", opts: ["A. know", "B. new", "C. gnat", "D. sing"], ans: 3, exp: "sing có âm mũi /ŋ/; know, new, gnat phát âm là /n/." },
+      { num: 13, kind: "mcq", q: "13. Primary Stress – Choose the word with a different stress position:", opts: ["A. diverse", "B. minority", "C. architecture", "D. religion"], ans: 2, exp: "architecture /ˈɑːrkɪtektʃər/ nhấn âm 1; các từ còn lại nhấn âm 2." },
+      { num: 14, kind: "mcq", q: "14. Primary Stress – Choose the word with a different stress position:", opts: ["A. unique", "B. costume", "C. custom", "D. flute"], ans: 0, exp: "unique /juˈniːk/ nhấn âm 2; các từ còn lại nhấn âm 1." },
+      { num: 15, kind: "mcq", q: "15. Viet Nam is a country of cultural ________ with 54 ethnic groups.", opts: ["A. diverse", "B. diversity", "C. diversely", "D. diversify"], ans: 1, exp: "Sau tính từ 'cultural' cần danh từ: diversity (sự đa dạng)." },
+      { num: 16, kind: "mcq", q: "16. The Thai people often live in ________ houses, which are built on tall wooden posts.", opts: ["A. stilt", "B. floating", "C. open-air", "D. communal"], ans: 0, exp: "stilt house = nhà sàn (xây trên các cột gỗ cao)." },
+      { num: 17, kind: "mcq", q: "17. ________ ethnic group has the largest population in Viet Nam?", opts: ["A. Who", "B. Whose", "C. Which", "D. How"], ans: 2, exp: "Which + N: hỏi có lựa chọn cụ thể (nhóm dân tộc nào)." },
+      { num: 18, kind: "mcq", q: "18. ________ your classmates interested in the exhibition of ethnic costumes?", opts: ["A. Do", "B. Does", "C. Is", "D. Are"], ans: 3, exp: "Câu hỏi Yes/No với tính từ 'interested' và chủ ngữ số nhiều → Are." },
+      { num: 19, kind: "mcq", q: "19. There isn't ________ rice left in the bowl, so Mum will cook some more.", opts: ["A. much", "B. a", "C. an", "D. many"], ans: 0, exp: "rice là danh từ không đếm được, trong câu phủ định dùng 'much'." },
+      { num: 20, kind: "mcq", q: "20. In the village, I met two ________ who make beautiful bamboo baskets.", opts: ["A. woman", "B. womans", "C. womens", "D. women"], ans: 3, exp: "Danh từ số nhiều bất quy tắc của woman là women." },
+      { num: 21, kind: "mcq", q: "21. Nam: \"________ do the Hmong people hold the Gau Tao festival?\" – Linh: \"In the first lunar month.\"", opts: ["A. Where", "B. When", "C. Why", "D. Who"], ans: 1, exp: "Câu trả lời chỉ thời gian → dùng từ để hỏi When." },
+      { num: 22, kind: "mcq", q: "22. Mark: \"Do you want to visit the Museum of Ethnology with me this Sunday?\" – Lan: \"________\"", opts: ["A. No, it doesn't.", "B. You're welcome.", "C. Yes, I'd love to.", "D. Yes, I am."], ans: 2, exp: "Đáp lại lời mời lịch sự: 'Yes, I'd love to.'" },
+
+      {
+        type: "passage",
+        text: "📢 Announcement: Ethnic Culture Week\nDear students,\nOur school will hold Ethnic Culture Week next Monday. Viet Nam is (23) ________ country of 54 ethnic groups, so there will be a big (24) ________ of traditional costumes, musical instruments and specialties from different regions. You can also join workshops to learn how to (25) ________ bamboo baskets. If you come to the exhibition, you (26) ________ many interesting things about our peoples."
+      },
+      { num: 23, kind: "mcq", q: "23. Blank (23):", opts: ["A. a", "B. an", "C. the", "D. X"], ans: 0, exp: "country bắt đầu bằng phụ âm /k/, nhắc lần đầu → dùng mạo từ 'a'." },
+      { num: 24, kind: "mcq", q: "24. Blank (24):", opts: ["A. exhibiting", "B. exhibitor", "C. exhibited", "D. exhibition"], ans: 3, exp: "Sau cụm 'a big' cần một danh từ → exhibition (cuộc triển lãm)." },
+      { num: 25, kind: "mcq", q: "25. Blank (25):", opts: ["A. raise", "B. weave", "C. plant", "D. represent"], ans: 1, exp: "weave bamboo baskets = đan giỏ tre." },
+      { num: 26, kind: "mcq", q: "26. Blank (26):", opts: ["A. are learning", "B. learned", "C. will learn", "D. would learn"], ans: 2, exp: "Câu điều kiện loại 1: If + hiện tại đơn, S + will + V → will learn." },
+
+      { num: 27, kind: "mcq", q: "27. Put the sentences (a–c) in the correct order to make a logical text:\nViet Nam has 54 ethnic groups, and each group has its own unique culture. ________\na. For example, the Thai and the Tay people live in stilt houses, while the Ede people build long wooden houses.\nb. Therefore, preserving these traditions is very important for our country.\nc. The groups differ in many ways, such as costumes, festivals and architecture.", opts: ["A. a-b-c", "B. c-a-b", "C. b-c-a", "D. c-b-a"], ans: 1, exp: "c nêu ý khái quát (khác nhau về nhiều mặt) → a đưa ví dụ cụ thể → b kết luận (Therefore)." },
+      { num: 28, kind: "mcq", q: "28. Choose the sentence that can end the text (in Question 27) most appropriately:", opts: ["A. Together, these cultures make Viet Nam a colourful and diverse country.", "B. So, we should forget the customs of ethnic groups.", "C. Ethnic costumes are always more expensive than modern clothes.", "D. In conclusion, all ethnic groups live in the same type of house."], ans: 0, exp: "Câu kết khẳng định giá trị đa dạng văn hóa của Việt Nam là hợp lý nhất." },
+
+      {
+        type: "passage",
+        text: "The Thai People\nThe Thai are one of the biggest ethnic groups in Viet Nam. They mainly live in the northwest (29) ________ of the country. Their stilt houses are (30) ________ of wood and bamboo, and the space under the floor is used to keep (31) ________ such as buffaloes, pigs and chickens. Thai women are good at (32) ________ colourful cloth by hand, and their traditional costumes are very (33) ________. If you visit a Thai village in spring, you (34) ________ see the famous xoe dance."
+      },
+      { num: 29, kind: "mcq", q: "29. Blank (29):", opts: ["A. religion", "B. region", "C. recognition", "D. relation"], ans: 1, exp: "region = vùng, khu vực (northwest region: vùng Tây Bắc)." },
+      { num: 30, kind: "mcq", q: "30. Blank (30):", opts: ["A. grown", "B. raised", "C. kept", "D. made"], ans: 3, exp: "be made of + vật liệu (được làm bằng gỗ và tre)." },
+      { num: 31, kind: "mcq", q: "31. Blank (31):", opts: ["A. livestock", "B. soil", "C. crop", "D. poem"], ans: 0, exp: "livestock = gia súc (trâu, lợn...)." },
+      { num: 32, kind: "mcq", q: "32. Blank (32):", opts: ["A. weave", "B. woven", "C. to weave", "D. weaving"], ans: 3, exp: "Sau giới từ 'at' trong 'be good at' dùng V-ing → weaving." },
+      { num: 33, kind: "mcq", q: "33. Blank (33):", opts: ["A. uniquely", "B. unique", "C. uniqueness", "D. uniques"], ans: 1, exp: "Sau 'are very' cần một tính từ → unique (độc đáo)." },
+      { num: 34, kind: "mcq", q: "34. Blank (34):", opts: ["A. are", "B. would", "C. will", "D. did"], ans: 2, exp: "Câu điều kiện loại 1: If + hiện tại đơn, S + will + V." },
+
+      { num: 35, kind: "mcq", q: "35. Closest meaning: The Kinh people make up about 85% of Viet Nam's population.", opts: ["A. The Kinh people account to about 85% of Viet Nam's population.", "B. The Kinh people accounts for about 85% of Viet Nam's population.", "C. The Kinh people account for about 85% of Viet Nam's population.", "D. The Kinh people are account for about 85% of Viet Nam's population."], ans: 2, exp: "make up = account for (chiếm tỉ lệ); chủ ngữ số nhiều 'The Kinh people' → account." },
+      { num: 36, kind: "mcq", q: "36. Closest meaning: Who does this bamboo flute belong to?", opts: ["A. Whose does this bamboo flute belong?", "B. Which is this bamboo flute?", "C. Whose bamboo flute does belong to?", "D. Whose is this bamboo flute?"], ans: 3, exp: "Who does X belong to? = Whose is X? (Cái sáo trúc này của ai?)." },
+      { num: 37, kind: "mcq", q: "37. Sentence building: the Hmong people / often / live / highlands / northern Viet Nam", opts: ["A. The Hmong people often live in the highlands of northern Viet Nam.", "B. The Hmong people live often in highland of northern Viet Nam.", "C. The Hmong people often lives in the highlands of northern Viet Nam.", "D. The Hmong people often are live in the highlands in northern Viet Nam."], ans: 0, exp: "Trạng từ tần suất 'often' đứng trước động từ thường 'live' (chủ ngữ số nhiều)." },
+      { num: 38, kind: "mcq", q: "38. Sentence building: How many / ethnic groups / there / Viet Nam", opts: ["A. How many ethnic groups there are in Viet Nam?", "B. How much ethnic groups are there in Viet Nam?", "C. How many ethnic group are there in Viet Nam?", "D. How many ethnic groups are there in Viet Nam?"], ans: 3, exp: "Cấu trúc câu hỏi số lượng: How many + danh từ đếm được số nhiều + are there ...?" },
+      { num: 39, kind: "mcq", q: "39. What is the meaning of the sign below?", sign: { icon: "📷🚫", text: "NO PHOTOGRAPHY" }, opts: ["A. You can take photos here.", "B. You must buy a camera here.", "C. You must not take photos here.", "D. You should take photos with a guide."], ans: 2, exp: "Biển báo cấm chụp ảnh → You must not take photos here." },
+      { num: 40, kind: "mcq", q: "40. What is the meaning of the message below?", notice: "MUSEUM OF ETHNOLOGY\nPlease do not touch the exhibits.\nAsk the guide if you need help.", opts: ["A. Visitors can touch the exhibits if they want.", "B. Visitors should not touch the items on display.", "C. Visitors must ask the guide before they enter.", "D. The museum is closed to visitors today."], ans: 1, exp: "'do not touch the exhibits' = không chạm vào các hiện vật trưng bày." },
+
+      {
+        type: "passage",
+        text: "The Ede People\nThe Ede are one of the 54 ethnic groups in Viet Nam. They mainly live in the Central Highlands, especially in Dak Lak Province, and their population is more than 300,000. Ede society is matrilineal: children take their mother's family name, and the daughters inherit the family property. Traditionally, the Ede live in long wooden stilt houses, and several generations of one family live under the same roof. Their main crops are rice and corn, and they also raise livestock and poultry such as buffaloes, pigs and chickens. The Ede are famous for their gong music and long folk poems. Gongs play an important role in festivals and ceremonies. In 2005, UNESCO recognized the Space of Gong Culture of the Central Highlands as a heritage of humanity. Today, many Ede families still preserve their customs, but a lot of young people have left the villages to study and work in big cities."
+      },
+      { num: 41, kind: "mcq", q: "41. Where do the Ede mainly live?", opts: ["A. In the northern mountains", "B. In the Mekong Delta", "C. On the central coast", "D. In the Central Highlands"], ans: 3, exp: "Trong bài: 'They mainly live in the Central Highlands...'" },
+      { num: 42, kind: "mcq", q: "42. In Ede families, who inherits the family property?", opts: ["A. The fathers", "B. The sons", "C. The daughters", "D. The grandparents"], ans: 2, exp: "Trong bài: '...and the daughters inherit the family property.'" },
+      { num: 43, kind: "mcq", q: "43. Several generations of an Ede family usually ________.", opts: ["A. move to the city", "B. live under the same roof", "C. build separate houses", "D. work at the market"], ans: 1, exp: "Trong bài: '...and several generations of one family live under the same roof.'" },
+      { num: 44, kind: "mcq", q: "44. According to the passage, gongs ________.", opts: ["A. are played at festivals and ceremonies", "B. are only used to decorate houses", "C. are not important to the Ede", "D. were invented by UNESCO"], ans: 0, exp: "Trong bài: 'Gongs play an important role in festivals and ceremonies.'" },
+      { num: 45, kind: "mcq", q: "45. Which of the following is NOT true about the Ede?", opts: ["A. They live in long stilt houses.", "B. They grow rice and corn.", "C. They are famous for gong music.", "D. Most young Ede people never leave their villages."], ans: 3, exp: "Câu cuối bài nói nhiều người trẻ đã rời làng ra thành phố học và làm việc, nên câu D sai." },
+      { num: 46, kind: "mcq", q: "46. The word \"preserve\" is OPPOSITE in meaning to ________.", opts: ["A. keep", "B. protect", "C. destroy", "D. maintain"], ans: 2, exp: "preserve (bảo tồn, giữ gìn) trái nghĩa với destroy (phá hủy)." },
+
+      {
+        type: "passage",
+        text: "The Tay People\nThe Tay (47) ________, with a population of about 1.8 million. They mainly live in the northeast of Viet Nam, where they grow rice on terraced fields and raise livestock. A traditional Tay house is a stilt house made of wood and bamboo, and (48) ________ is used to keep livestock and farming tools. The Tay are also famous for their five-coloured sticky rice and folk songs called then. Their biggest festival is Long Tong, (49) ________. On this day, people pray for good crops and enjoy folk games and singing. Nowadays, Tay culture is changing because of tourism, but (50) ________.\n\nA. the space under the floor\nB. which takes place in the first lunar month\nC. are the second largest ethnic group in Viet Nam\nD. many families still preserve their customs and traditional crafts"
+      },
+      { num: 47, kind: "mcq", q: "47. Blank (47):", opts: ["A. the space under the floor", "B. which takes place in the first lunar month", "C. are the second largest ethnic group in Viet Nam", "D. many families still preserve their customs and traditional crafts"], ans: 2, exp: "Sau chủ ngữ 'The Tay' cần vị ngữ giới thiệu dân số: 'are the second largest ethnic group in Viet Nam'." },
+      { num: 48, kind: "mcq", q: "48. Blank (48):", opts: ["A. the space under the floor", "B. which takes place in the first lunar month", "C. are the second largest ethnic group in Viet Nam", "D. many families still preserve their customs and traditional crafts"], ans: 0, exp: "Chủ ngữ chỉ không gian bên dưới sàn nhà dùng nuôi gia súc: 'the space under the floor'." },
+      { num: 49, kind: "mcq", q: "49. Blank (49):", opts: ["A. the space under the floor", "B. which takes place in the first lunar month", "C. are the second largest ethnic group in Viet Nam", "D. many families still preserve their customs and traditional crafts"], ans: 1, exp: "Mệnh đề quan hệ bổ nghĩa cho lễ hội Long Tong: 'which takes place in the first lunar month'." },
+      { num: 50, kind: "mcq", q: "50. Blank (50):", opts: ["A. the space under the floor", "B. which takes place in the first lunar month", "C. are the second largest ethnic group in Viet Nam", "D. many families still preserve their customs and traditional crafts"], ans: 3, exp: "Sau liên từ tương phản 'but' nêu ý tích cực: 'many families still preserve their customs and traditional crafts'." }
+    ]
+  },
+
+  // ==================== ĐỀ SỐ 2 (50 câu) ====================
+  {
+    id: 2,
+    title: "Đề số 2",
+    desc: "50 câu (60 phút) • Chủ đề: Học trực tuyến, Lối sống & Ẩm thực đường phố",
+    blocks: [
+      { type: "part", title: "PART I. LISTENING (Questions 1 – 10)" },
+      {
+        type: "audio",
+        title: "Listening 1 (Questions 1 – 5): Listen to a conversation between Mi and Tom about online and offline learning.",
+        file: "DE 2 LISTENING 1.wav",
+        transcript: "Tom: Hi, Mi. You look tired today.\nMi: Yes, I am. I had an online English class until late last night.\nTom: Do you like online learning?\nMi: Yes, I do. I can study at home and save travelling time. But sometimes the internet is slow, and that's a big problem.\nTom: I see. I prefer offline classes. I can talk to my teacher and my friends directly. If I study online all the time, I'll feel lonely.\nMi: That makes sense. Maybe a mix of both is the best choice.\nTom: Right! By the way, there will be a pottery workshop at the community centre on Saturday morning. An artisan will teach us how to make pots. Will you come?\nMi: Sure! I'll come with you."
+      },
+      { num: 1, kind: "mcq", q: "1. When did Mi have her online class?", opts: ["A. This morning", "B. Yesterday afternoon", "C. Late last night", "D. Last weekend"], ans: 2, exp: "Mi nói: 'I had an online English class until late last night.'" },
+      { num: 2, kind: "mcq", q: "2. What does Mi like about online learning?", opts: ["A. She can talk to her friends directly.", "B. She can study at home and save travelling time.", "C. She can learn from an artisan.", "D. She can meet her teacher every day."], ans: 1, exp: "Mi nói: 'I can study at home and save travelling time.'" },
+      { num: 3, kind: "mcq", q: "3. What problem does Mi mention?", opts: ["A. The internet is sometimes slow.", "B. The lessons are too long.", "C. The teacher is too strict.", "D. The class starts too early."], ans: 0, exp: "Mi nói: 'But sometimes the internet is slow, and that's a big problem.'" },
+      { num: 4, kind: "mcq", q: "4. Why does Tom prefer offline classes?", opts: ["A. They are cheaper.", "B. They are shorter.", "C. He can use a computer.", "D. He can talk to his teacher and friends directly."], ans: 3, exp: "Tom giải thích: 'I can talk to my teacher and my friends directly.'" },
+      { num: 5, kind: "mcq", q: "5. What will Tom and Mi do on Saturday?", opts: ["A. Take an online class", "B. Go cycling", "C. Join a pottery workshop", "D. Cook street food"], ans: 2, exp: "Tom rủ Mi tham gia 'a pottery workshop at the community centre on Saturday morning' và Mi đồng ý." },
+
+      {
+        type: "audio",
+        title: "Listening 2 (Questions 6 – 10): Listen to a street food seller talking about her life. Write ONE WORD or A NUMBER.",
+        file: "DE 2 LISTENING 2.wav",
+        transcript: "My name is Hoa. I'm sixty years old, and I have sold pho on a street in Ha Noi for more than thirty years. Every day, I get up at four o'clock in the morning to cook the broth. I start serving at half past five, because many people are in a hurry and want a quick breakfast before work. One bowl of pho costs forty thousand dong. My customers are mostly workers and students, but a lot of foreign tourists come here, too. They love to experience our street food and local lifestyle. I hope my daughter will continue my business in the future."
+      },
+      { num: 6, kind: "fill", q: "6. Age: ____________ years old", accept: ["60", "sixty"], displayAns: "sixty (60)", exp: "Bà Hoa nói: 'I'm sixty years old...'" },
+      { num: 7, kind: "fill", q: "7. Gets up at ____________ a.m. to cook the broth.", accept: ["4", "four", "4:00"], displayAns: "four (4)", exp: "Bà nói: 'Every day, I get up at four o'clock in the morning...'" },
+      { num: 8, kind: "fill", q: "8. Price: One bowl of pho costs ____________ dong.", accept: ["40,000", "40000", "40.000", "forty thousand"], displayAns: "40,000", exp: "Bà nói: 'One bowl of pho costs forty thousand dong.'" },
+      { num: 9, kind: "fill", q: "9. Customers: workers, students and foreign ____________", accept: ["tourists"], displayAns: "tourists", exp: "Bà nói: '...but a lot of foreign tourists come here, too.'" },
+      { num: 10, kind: "fill", q: "10. Hope: Her ____________ will continue the business in the future.", accept: ["daughter"], displayAns: "daughter", exp: "Bà nói: 'I hope my daughter will continue my business in the future.'" },
+
+      { type: "part", title: "PART II. LANGUAGE FOCUS & READING (Questions 11 – 50)" },
+      { num: 11, kind: "mcq", q: "11. Pronunciation – Choose the word whose -s ending differs in pronunciation:", opts: ["A. motorbikes", "B. trees", "C. pens", "D. machines"], ans: 0, exp: "motorbikes đọc đuôi /s/ (sau âm vô thanh /k/); các từ còn lại đọc /z/." },
+      { num: 12, kind: "mcq", q: "12. Pronunciation – Choose the word whose underlined part differs in pronunciation:", opts: ["A. monk", "B. know", "C. pink", "D. sing"], ans: 1, exp: "know có âm /n/; monk, pink, sing có âm mũi /ŋ/." },
+      { num: 13, kind: "mcq", q: "13. Primary Stress – Choose the word with a different stress position:", opts: ["A. avoid", "B. habit", "C. impact", "D. greeting"], ans: 0, exp: "avoid /əˈvɔɪd/ nhấn âm 2; habit, impact, greeting nhấn âm 1." },
+      { num: 14, kind: "mcq", q: "14. Primary Stress – Choose the word with a different stress position:", opts: ["A. independent", "B. cuisine", "C. interaction", "D. artisan"], ans: 1, exp: "cuisine /kwɪˈziːn/ nhấn âm 2; các từ còn lại nhấn âm 3 hoặc âm 1." },
+      { num: 15, kind: "mcq", q: "15. I think she ________ the exam because she studies very hard.", opts: ["A. passes", "B. passed", "C. is passing", "D. will pass"], ans: 3, exp: "think + dự đoán tương lai → dùng thì tương lai đơn: will pass." },
+      { num: 16, kind: "mcq", q: "16. If you ________ harder, you will get better marks.", opts: ["A. study", "B. studied", "C. will study", "D. studies"], ans: 0, exp: "Câu điều kiện loại 1: If + hiện tại đơn (you study)." },
+      { num: 17, kind: "mcq", q: "17. ________ you hurry, you will miss the school bus.", opts: ["A. If", "B. Unless", "C. Although", "D. Because"], ans: 1, exp: "Unless = If ... not: Unless you hurry = If you don't hurry." },
+      { num: 18, kind: "mcq", q: "18. Thanks to ________ learning, students in remote areas can join classes from their homes.", opts: ["A. offline", "B. native", "C. online", "D. tribal"], ans: 2, exp: "online learning = học trực tuyến." },
+      { num: 19, kind: "mcq", q: "19. A person who makes beautiful traditional things by hand is called an ________.", opts: ["A. musher", "B. monk", "C. contestant", "D. artisan"], ans: 3, exp: "artisan = nghệ nhân làm đồ thủ công." },
+      { num: 20, kind: "mcq", q: "20. The Inuit used to live in ________ made of snow blocks.", opts: ["A. igloos", "B. stilt houses", "C. communal houses", "D. dogsleds"], ans: 0, exp: "igloo = lều tuyết của người Inuit." },
+      { num: 21, kind: "mcq", q: "21. Linh: \"Will you come to my birthday party tomorrow?\" – Nam: \"________\"", opts: ["A. Yes, I do.", "B. Yes, I will.", "C. Yes, I did.", "D. Yes, I am."], ans: 1, exp: "Trả lời câu hỏi bắt đầu bằng 'Will you...?' → 'Yes, I will.'" },
+      { num: 22, kind: "mcq", q: "22. In Viet Nam, people often ________ each other with a smile when they meet.", opts: ["A. serve", "B. revive", "C. greet", "D. avoid"], ans: 2, exp: "greet = chào hỏi." },
+
+      {
+        type: "passage",
+        text: "📢 Announcement: Lifestyles Around the World Club\nDear students,\nJoin our Lifestyles Club! Every Friday, we will (23) ________ online talks about how people live in different parts of the world. You will learn about igloos and dogsleds in the Arctic, the life of nomadic families, and street food in Asian cities. Each talk is free, and you don't need (24) ________ special equipment, just a laptop and a good internet connection. (25) ________ you join us, you will make new friends and improve your English. We hope you (26) ________ love it!"
+      },
+      { num: 23, kind: "mcq", q: "23. Blank (23):", opts: ["A. hold", "B. hurry", "C. avoid", "D. revive"], ans: 0, exp: "hold talks = tổ chức các buổi nói chuyện / tọa đàm." },
+      { num: 24, kind: "mcq", q: "24. Blank (24):", opts: ["A. many", "B. a", "C. an", "D. much"], ans: 3, exp: "equipment là danh từ không đếm được nên dùng 'much'." },
+      { num: 25, kind: "mcq", q: "25. Blank (25):", opts: ["A. Unless", "B. If", "C. Although", "D. Because"], ans: 1, exp: "Câu điều kiện loại 1 chỉ điều kiện có thể xảy ra: If you join us..." },
+      { num: 26, kind: "mcq", q: "26. Blank (26):", opts: ["A. are", "B. to", "C. will", "D. have"], ans: 2, exp: "Cấu trúc: hope + S + will + V." },
+
+      { num: 27, kind: "mcq", q: "27. Put the sentences (a–c) in the correct order to make a logical text:\nOnline learning is becoming popular among students all over the world. ________\na. On the other hand, offline learning gives students more chances to interact directly with teachers and classmates.\nb. Therefore, a good combination of both ways may be the best choice for many learners.\nc. First, online lessons are convenient because students can study anywhere with an internet connection.", opts: ["A. a-c-b", "B. c-b-a", "C. b-a-c", "D. c-a-b"], ans: 3, exp: "First (c) nêu ưu điểm học online → On the other hand (a) nêu ưu điểm học offline → Therefore (b) kết luận." },
+      { num: 28, kind: "mcq", q: "28. Choose the sentence that can end the text (in Question 27) most appropriately:", opts: ["A. Online learning will replace all schools next year.", "B. Every student hates studying offline.", "C. It is clear that each way has its own advantages.", "D. Nobody should use the internet to learn."], ans: 2, exp: "Câu kết tổng hợp hợp lý: mỗi hình thức học đều có ưu điểm riêng." },
+
+      {
+        type: "passage",
+        text: "The Inuit\nThe Inuit are native people who live in the cold north of Canada and Greenland. Their (29) ________ is very different from ours. In the past, they travelled over the ice by (30) ________, pulled by strong dogs, and a (31) ________ stood at the back to control the dogs. Today, many Inuit children (32) ________ online learning because their schools are far away. Many people hope the Inuit will (33) ________ their traditional lifestyle. If they lose their language, they (34) ________ lose a valuable part of their culture."
+      },
+      { num: 29, kind: "mcq", q: "29. Blank (29):", opts: ["A. lifestyle", "B. cuisine", "C. greeting", "D. pottery"], ans: 0, exp: "lifestyle = lối sống." },
+      { num: 30, kind: "mcq", q: "30. Blank (30):", opts: ["A. igloo", "B. dogsled", "C. flute", "D. roadside"], ans: 1, exp: "dogsled = xe trượt tuyết chó kéo." },
+      { num: 31, kind: "mcq", q: "31. Blank (31):", opts: ["A. artisan", "B. monk", "C. musher", "D. contestant"], ans: 2, exp: "musher = người điều khiển xe trượt tuyết chó kéo." },
+      { num: 32, kind: "mcq", q: "32. Blank (32):", opts: ["A. avoid", "B. serve", "C. revive", "D. experience"], ans: 3, exp: "experience online learning = trải nghiệm học trực tuyến." },
+      { num: 33, kind: "mcq", q: "33. Blank (33):", opts: ["A. maintain", "B. avoid", "C. hurry", "D. greet"], ans: 0, exp: "maintain their traditional lifestyle = duy trì lối sống truyền thống." },
+      { num: 34, kind: "mcq", q: "34. Blank (34):", opts: ["A. are", "B. will", "C. to", "D. has"], ans: 1, exp: "Câu điều kiện loại 1: If + hiện tại đơn, S + will + V." },
+
+      { num: 35, kind: "mcq", q: "35. Closest meaning: Hurry up or you will miss the dogsled race.", opts: ["A. If you hurry up, you will miss the dogsled race.", "B. If you don't hurry up, you will miss the dogsled race.", "C. If you didn't hurry up, you would miss the dogsled race.", "D. Unless you don't hurry up, you will miss the dogsled race."], ans: 1, exp: "Câu mệnh lệnh + or + S will V = If you don't + V, S will V." },
+      { num: 36, kind: "mcq", q: "36. Closest meaning: If she doesn't study hard, she won't pass the exam.", opts: ["A. Unless she doesn't study hard, she won't pass the exam.", "B. Unless she will study hard, she won't pass the exam.", "C. Unless she studied hard, she won't pass the exam.", "D. Unless she studies hard, she won't pass the exam."], ans: 3, exp: "Unless = If ... not; sau unless dùng động từ chia khẳng định (studies)." },
+      { num: 37, kind: "mcq", q: "37. Sentence building: I / think / online learning / be / more popular / the future", opts: ["A. I think online learning is more popular in the future.", "B. I think online learning will be more popular in the future.", "C. I think online learning will is more popular in the future.", "D. I think online learning will be more popular on the future."], ans: 1, exp: "think + will + V nguyên thể; cụm từ 'in the future'." },
+      { num: 38, kind: "mcq", q: "38. Sentence building: What / you / do / if / it / rain / tomorrow", opts: ["A. What will you do if it will rain tomorrow?", "B. What you will do if it rains tomorrow?", "C. What do you will do if it rains tomorrow?", "D. What will you do if it rains tomorrow?"], ans: 3, exp: "Câu hỏi điều kiện loại 1: What will + S + V + if + S + V(hiện tại đơn)?" },
+      { num: 39, kind: "mcq", q: "39. What is the meaning of the sign below?", sign: { icon: "📵", text: "NO MOBILE PHONES" }, opts: ["A. You can use your mobile phone here.", "B. You must switch on your phone here.", "C. You can only make calls here.", "D. You must not use mobile phones here."], ans: 3, exp: "Biển báo cấm dùng điện thoại di động → You must not use mobile phones here." },
+      { num: 40, kind: "mcq", q: "40. What is the meaning of the message below?", notice: "ONLINE ENGLISH CLUB\nThe lesson starts at 7:00 p.m.\nStudents who log in after 7:15 p.m. cannot join the class.", opts: ["A. Students can join the class at any time.", "B. The lesson starts at 7:15 p.m.", "C. Students must log in no later than 7:15 p.m.", "D. The class is held in a classroom."], ans: 2, exp: "Không thể vào lớp sau 7:15 tối = phải đăng nhập muộn nhất lúc 7:15 tối." },
+
+      {
+        type: "passage",
+        text: "Life on the Mekong Delta\nThe Mekong Delta in southern Viet Nam is famous for its rivers, canals and fruit gardens. For many local people, rivers are not only a source of water but also a part of their lifestyle. Many families live on the riverside, and they travel mainly by boat. Every morning, farmers carry fruit, vegetables and specialties to floating markets such as Cai Rang near Can Tho. Traders hang samples of their goods on a long bamboo pole above the boat, so buyers can see what they sell from far away. People often have breakfast on the water, with noodles and coffee served from smaller boats. Although the lifestyle is peaceful, it is changing: roads and bridges are being built, so fewer people use boats now. Some locals worry that if the floating markets disappear, a valuable tradition will be lost. Therefore, they hope the government will protect this unique way of life."
+      },
+      { num: 41, kind: "mcq", q: "41. What is the passage mainly about?", opts: ["A. Floating markets and the lifestyle in the Mekong Delta", "B. How to grow fruit in the Mekong Delta", "C. The history of Can Tho city", "D. Roads and bridges in southern Viet Nam"], ans: 0, exp: "Bài đọc nói về chợ nổi và lối sống sông nước ở Đồng bằng sông Cửu Long." },
+      { num: 42, kind: "mcq", q: "42. How do many families in the Mekong Delta travel?", opts: ["A. By motorbike", "B. By boat", "C. By train", "D. By dogsled"], ans: 1, exp: "Trong bài: '...and they travel mainly by boat.'" },
+      { num: 43, kind: "mcq", q: "43. Why do traders hang goods on a long bamboo pole?", opts: ["A. To keep them dry", "B. To make the boat heavier", "C. So that buyers can see what they sell from far away", "D. To decorate the market"], ans: 2, exp: "Trong bài: '...so buyers can see what they sell from far away.'" },
+      { num: 44, kind: "mcq", q: "44. Why are fewer people using boats now?", opts: ["A. Because boats are too expensive", "B. Because there is no water", "C. Because the government forbids boats", "D. Because roads and bridges are being built"], ans: 3, exp: "Trong bài: '...roads and bridges are being built, so fewer people use boats now.'" },
+      { num: 45, kind: "mcq", q: "45. The word \"unique\" is closest in meaning to ________.", opts: ["A. special", "B. common", "C. ordinary", "D. similar"], ans: 0, exp: "unique (độc đáo) đồng nghĩa với special (đặc biệt)." },
+      { num: 46, kind: "mcq", q: "46. Which of the following is NOT true according to the passage?", opts: ["A. Cai Rang floating market is near Can Tho.", "B. Breakfast is sold from small boats.", "C. Local people hope the way of life will be protected.", "D. Floating markets are becoming more crowded every year."], ans: 3, exp: "Trong bài nói ngày càng ít người đi thuyền và người dân lo chợ nổi biến mất, nên D sai." },
+
+      {
+        type: "passage",
+        text: "Street Food in Asia\nStreet food is an important part of the cuisine in many Asian cities. Every day, (47) ________ at roadside stalls, so people can enjoy a quick meal without spending much money. In Viet Nam, popular dishes include pho, banh mi and bun cha, and (48) ________. Because many people are in a hurry in the morning, (49) ________. Tourists also love street food, because (50) ________.\n\nA. rice or noodles are the staple in most of these dishes\nB. it lets them experience the local cuisine and lifestyle at the same time\nC. they often have breakfast at roadside stalls on the way to work\nD. cheap meals are cooked and served"
+      },
+      { num: 47, kind: "mcq", q: "47. Blank (47):", opts: ["A. rice or noodles are the staple in most of these dishes", "B. it lets them experience the local cuisine and lifestyle at the same time", "C. they often have breakfast at roadside stalls on the way to work", "D. cheap meals are cooked and served"], ans: 3, exp: "Cụm bị động chỉ các bữa ăn giá rẻ được nấu và phục vụ tại quán vỉa hè: 'cheap meals are cooked and served'." },
+      { num: 48, kind: "mcq", q: "48. Blank (48):", opts: ["A. rice or noodles are the staple in most of these dishes", "B. it lets them experience the local cuisine and lifestyle at the same time", "C. they often have breakfast at roadside stalls on the way to work", "D. cheap meals are cooked and served"], ans: 0, exp: "Nói về thành phần chính của phở, bánh mì, bún chả: 'rice or noodles are the staple in most of these dishes'." },
+      { num: 49, kind: "mcq", q: "49. Blank (49):", opts: ["A. rice or noodles are the staple in most of these dishes", "B. it lets them experience the local cuisine and lifestyle at the same time", "C. they often have breakfast at roadside stalls on the way to work", "D. cheap meals are cooked and served"], ans: 2, exp: "Mệnh đề chỉ kết quả của việc buổi sáng vội vàng: 'they often have breakfast at roadside stalls on the way to work'." },
+      { num: 50, kind: "mcq", q: "50. Blank (50):", opts: ["A. rice or noodles are the staple in most of these dishes", "B. it lets them experience the local cuisine and lifestyle at the same time", "C. they often have breakfast at roadside stalls on the way to work", "D. cheap meals are cooked and served"], ans: 1, exp: "Giải thích lý do khách du lịch thích ẩm thực đường phố: 'it lets them experience the local cuisine and lifestyle at the same time'." }
+    ]
+  },
+
+  // ==================== ĐỀ SỐ 3 (40 câu) ====================
+  {
+    id: 3,
+    title: "Đề số 3",
+    desc: "40 câu (60 phút) • Chủ đề: Bảo tàng Dân tộc học & Ngày Tết gia đình",
+    blocks: [
+      { type: "part", title: "PART I. LISTENING (Questions 1 – 10)" },
+      {
+        type: "audio",
+        title: "Listening 1 (Questions 1 – 5): Listen to a talk about a school trip to a museum.",
+        file: "DE 3 LISTENING 1.wav",
+        transcript: "Last Saturday, my class visited the Viet Nam Museum of Ethnology in Ha Noi. There are fifty-four ethnic groups in our country, and the Kinh people make up the majority of the population. The other groups are minorities, but each of them has its own unique culture. In the main hall, we saw an exhibition of colourful costumes. Our guide told us that the Thai people weave their clothes by hand, and the patterns on the cloth often show flowers and animals. Outside, there was a big communal house from the Central Highlands. Its roof is very high. We also walked up a staircase to enter a stilt house of the Tay people. Tay families keep their livestock under the floor. At the end of the trip, we listened to a young man play the flute, and we all agreed it was the best part of the day. I hope I will go back there with my parents next month."
+      },
+      { num: 1, kind: "mcq", q: "1. When did the speaker's class visit the museum?", opts: ["A. Last Saturday.", "B. Last Friday.", "C. Next Saturday.", "D. Last Sunday."], ans: 0, exp: "Câu đầu tiên: 'Last Saturday, my class visited the Viet Nam Museum of Ethnology...'" },
+      { num: 2, kind: "mcq", q: "2. Which group makes up the majority of the population in Viet Nam?", opts: ["A. The Thai people", "B. The Tay people", "C. The Kinh people", "D. The Hmong people"], ans: 2, exp: "Trong bài nghe: '...and the Kinh people make up the majority of the population.'" },
+      { num: 3, kind: "mcq", q: "3. What did the students see in the main hall?", opts: ["A. An exhibition of costumes", "B. A gong performance", "C. A terraced field", "D. A floating market"], ans: 0, exp: "Trong bài: 'In the main hall, we saw an exhibition of colourful costumes.'" },
+      { num: 4, kind: "mcq", q: "4. What do Tay families keep under the floor of their stilt houses?", opts: ["A. Their livestock", "B. Wooden statues", "C. Rice", "D. Bamboo"], ans: 0, exp: "Trong bài: 'Tay families keep their livestock under the floor.'" },
+      { num: 5, kind: "mcq", q: "5. What was the best part of the day for the students?", opts: ["A. Walking up the staircase", "B. Watching a gong dance", "C. Visiting the communal house", "D. Listening to flute music"], ans: 3, exp: "Trong bài: '...we listened to a young man play the flute, and we all agreed it was the best part of the day.'" },
+
+      {
+        type: "audio",
+        title: "Listening 2 (Questions 6 – 10): Listen to a talk about Tet and fill in each blank with ONE word you hear.",
+        file: "DE 3 LISTENING 2.wav",
+        transcript: "Hello everyone. I'd like to tell you about Tet in my family. Tet is the biggest festival in Viet Nam, and it usually takes place in late January or early February. About a week before Tet, my family cleans the house and decorates it with peach blossoms. On the twenty-third day of the twelfth lunar month, we make offerings to the Kitchen Gods, and we release a carp into a lake or a river. On New Year's Eve, all the members of my family get together for a big reunion dinner. At midnight, we pray for good health and luck. During the first days of the new year, we visit our relatives and the adults give lucky money to the children. I love Tet because it brings our family closer together."
+      },
+      { num: 6, kind: "fill", q: "6. Tet usually takes place in late January or early ____________.", accept: ["february"], displayAns: "February", exp: "Trong bài nghe: '...in late January or early February.'" },
+      { num: 7, kind: "fill", q: "7. Families decorate their houses with peach ____________.", accept: ["blossoms", "blossom"], displayAns: "blossoms", exp: "Trong bài nghe: '...decorates it with peach blossoms.'" },
+      { num: 8, kind: "fill", q: "8. On the 23rd day of the twelfth lunar month, people release a ____________ into a river.", accept: ["carp"], displayAns: "carp", exp: "Trong bài nghe: '...we release a carp into a lake or a river.'" },
+      { num: 9, kind: "fill", q: "9. On New Year's Eve, the whole family has a big ____________ dinner.", accept: ["reunion"], displayAns: "reunion", exp: "Trong bài nghe: '...get together for a big reunion dinner.'" },
+      { num: 10, kind: "fill", q: "10. Adults give lucky ____________ to the children.", accept: ["money"], displayAns: "money", exp: "Trong bài nghe: '...the adults give lucky money to the children.'" },
+
+      { type: "part", title: "PART II. LANGUAGE AND READING (Questions 11 – 40)" },
+      { num: 11, kind: "mcq", q: "11. Pronunciation – Choose the word whose underlined part differs in pronunciation:", opts: ["A. school", "B. custom", "C. child", "D. kite"], ans: 2, exp: "child phát âm âm đầu /tʃ/; school, custom, kite phát âm /k/." },
+      { num: 12, kind: "mcq", q: "12. Pronunciation – Choose the word whose underlined part differs in pronunciation:", opts: ["A. game", "B. good", "C. gesture", "D. gong"], ans: 2, exp: "gesture phát âm âm đầu /dʒ/; game, good, gong phát âm /ɡ/." },
+      { num: 13, kind: "mcq", q: "13. Primary Stress – Choose the word with a different stress position:", opts: ["A. represent", "B. exhibition", "C. diverse", "D. population"], ans: 2, exp: "diverse /daɪˈvɜːrs/ nhấn âm 2; represent, exhibition, population nhấn âm 3." },
+      { num: 14, kind: "mcq", q: "14. Primary Stress – Choose the word with a different stress position:", opts: ["A. valuable", "B. ceremony", "C. contestant", "D. decorative"], ans: 2, exp: "contestant /kənˈtestənt/ nhấn âm 2; valuable, ceremony, decorative nhấn âm 1." },
+      { num: 15, kind: "mcq", q: "15. ________ the Hmong people live in the highlands of northern Viet Nam?", opts: ["A. Do", "B. Are", "C. Does", "D. Is"], ans: 0, exp: "Câu hỏi với động từ thường 'live' và chủ ngữ số nhiều 'the Hmong people' → Do." },
+      { num: 16, kind: "mcq", q: "16. She wants to buy ________ unique ornament as a souvenir from the Cham village.", opts: ["A. the", "B. X (no article)", "C. a", "D. an"], ans: 2, exp: "'unique' phát âm bắt đầu bằng phụ âm /j/ (/juˈniːk/) nên dùng mạo từ 'a'." },
+      { num: 17, kind: "mcq", q: "17. If the weather ________ fine tomorrow, we will visit the terraced fields.", opts: ["A. is", "B. would be", "C. will be", "D. was"], ans: 0, exp: "Mệnh đề 'if' loại 1 chia hiện tại đơn với chủ ngữ số ít 'the weather' → is." },
+      { num: 18, kind: "mcq", q: "18. How ________ rice do the villagers grow on their terraced fields each year?", opts: ["A. long", "B. much", "C. often", "D. many"], ans: 1, exp: "rice là danh từ không đếm được nên dùng 'How much'." },
+
+      {
+        type: "passage",
+        text: "📢 Announcement: Ethnic Culture Week at Our School\nDear students,\nOur school will (19) ________ an Ethnic Culture Week from 10th to 14th March. (20) ________ the week, you can enjoy folk music, taste traditional specialties and visit an (21) ________ of costumes from many ethnic groups. We hope you will (22) ________ part in all the activities. Let's preserve the diversity of our country together!"
+      },
+      { num: 19, kind: "mcq", q: "19. Blank (19):", opts: ["A. hold", "B. held", "C. holds", "D. holding"], ans: 0, exp: "Sau 'will' dùng động từ nguyên thể → hold (tổ chức)." },
+      { num: 20, kind: "mcq", q: "20. Blank (20):", opts: ["A. Until", "B. Since", "C. For", "D. During"], ans: 3, exp: "During the week: trong suốt tuần lễ." },
+      { num: 21, kind: "mcq", q: "21. Blank (21):", opts: ["A. exhibiting", "B. exhibited", "C. exhibit", "D. exhibition"], ans: 3, exp: "Sau 'an' cần danh từ → exhibition (triển lãm)." },
+      { num: 22, kind: "mcq", q: "22. Blank (22):", opts: ["A. take", "B. make", "C. play", "D. do"], ans: 0, exp: "take part in = tham gia vào." },
+
+      { num: 23, kind: "mcq", q: "23. Put the sentences (a-c) in the correct order to make a logical text:\nThe Tay and Thai people in the mountains of northern Viet Nam live in stilt houses. ________\na. Besides, the space under the floor is used to keep livestock and poultry.\nb. Firstly, the houses are built with wooden posts and bamboo, so they are safe from floods and wild animals.\nc. Finally, the wooden floor lets fresh air move through the house, so it is cool in summer.", opts: ["A. a-b-c", "B. b-c-a", "C. c-b-a", "D. b-a-c"], ans: 3, exp: "Trình tự từ nối: Firstly (b) → Besides (a) → Finally (c)." },
+      { num: 24, kind: "mcq", q: "24. Choose the sentence that you can end the text (in Question 23) most appropriately:", opts: ["A. Next, we will look at how people cook rice in the lowlands.", "B. However, nobody lives in a stilt house today.", "C. So people should stop building stilt houses.", "D. For these reasons, many ethnic families still choose to live in stilt houses."], ans: 3, exp: "Câu kết tổng hợp: Vì những lý do trên, nhiều gia đình dân tộc vẫn chọn sống trong nhà sàn." },
+      { num: 25, kind: "mcq", q: "25. Closest meaning: It is the custom for the Kinh people to give lucky money to children at Tet.", opts: ["A. The Kinh people break with the custom of giving lucky money to children at Tet.", "B. The Kinh people have a custom of give lucky money to children at Tet.", "C. The Kinh people have the custom of giving lucky money to children at Tet.", "D. The Kinh people have the custom to giving lucky money to children at Tet."], ans: 2, exp: "have the custom of + V-ing = có phong tục làm gì." },
+      { num: 26, kind: "mcq", q: "26. Closest meaning: Unless you hurry, you will miss the bus to the festival.", opts: ["A. If you don't hurry, you will miss the bus to the festival.", "B. If you hurry, you will miss the bus to the festival.", "C. If you don't hurry, you would miss the bus to the festival.", "D. If you hurried, you won't miss the bus to the festival."], ans: 0, exp: "Unless you hurry = If you don't hurry." },
+      { num: 27, kind: "mcq", q: "27. Sentence building: the Hmong / often / grow / maize and rice / terraced fields", opts: ["A. The Hmong are often grow maize and rice on terraced fields.", "B. The Hmong often grows maize and rice on terraced fields.", "C. The Hmong often grow maize and rice on terraced fields.", "D. The Hmong grow often maize and rice on terraced fields."], ans: 2, exp: "'The Hmong' chỉ cộng đồng người H'Mông (số nhiều) → động từ nguyên thể 'grow', giới từ 'on terraced fields'." },
+      { num: 28, kind: "mcq", q: "28. Sentence building: if / you / visit / Hoi An / you / can / taste / many local specialties", opts: ["A. If you will visit Hoi An, you can taste many local specialties.", "B. If you visited Hoi An, you can taste many local specialties.", "C. If you visit Hoi An, you can taste many local specialties.", "D. If you visit Hoi An, you can tasting many local specialty."], ans: 2, exp: "Điều kiện loại 1: If + S + V(hiện tại đơn), S + can + V nguyên thể." },
+      { num: 29, kind: "mcq", q: "29. What is the meaning of the sign below?", sign: { icon: "📷🚫", text: "NO PHOTOGRAPHY" }, opts: ["A. You can take photos of the exhibits here.", "B. You must buy a camera here.", "C. You should keep silent here.", "D. You must not take photos here."], ans: 3, exp: "Biển cấm chụp ảnh → You must not take photos here." },
+      { num: 30, kind: "mcq", q: "30. What is the meaning of the notice below?", notice: "⚠ NOTICE\nCommunal House\nOpen to visitors: 8 a.m. – 4 p.m.\nPlease take off your shoes before going in.", opts: ["A. Visitors should remove their shoes before entering.", "B. Visitors must wear shoes inside.", "C. The communal house is closed to visitors.", "D. Visitors can enter at any time."], ans: 0, exp: "'take off your shoes' = 'remove their shoes' (cởi giày trước khi vào)." },
+
+      {
+        type: "passage",
+        text: "The Ede people live mainly in the Central Highlands of Viet Nam. They (31) ________ in long wooden stilt houses. When a girl gets married, her husband (32) ________ to live with her family. The Ede are famous (33) ________ their gong music, which plays (34) ________ important role in their spiritual life."
+      },
+      { num: 31, kind: "mcq", q: "31. Blank (31):", opts: ["A. to live", "B. lives", "C. living", "D. live"], ans: 3, exp: "Chủ ngữ số nhiều 'They' ở hiện tại đơn → live." },
+      { num: 32, kind: "mcq", q: "32. Blank (32):", opts: ["A. is moved", "B. moves", "C. moving", "D. move"], ans: 1, exp: "Chủ ngữ ngôi thứ 3 số ít 'her husband' → moves." },
+      { num: 33, kind: "mcq", q: "33. Blank (33):", opts: ["A. for", "B. about", "C. with", "D. of"], ans: 0, exp: "be famous for = nổi tiếng về cái gì." },
+      { num: 34, kind: "mcq", q: "34. Blank (34):", opts: ["A. X (no article)", "B. the", "C. an", "D. a"], ans: 2, exp: "play an important role = đóng vai trò quan trọng ('important' bắt đầu bằng nguyên âm)." },
+
+      {
+        type: "passage",
+        text: "Sa Pa is a town in the mountains of Lao Cai Province, where many ethnic minorities such as the Hmong, the Dao and the Tay live together. Most of them are farmers. They grow rice and maize on terraced fields on the slopes of the mountains, and they raise buffaloes and pigs. In their free time, Hmong women weave cloth and make colourful costumes by hand. These costumes are often worn at festivals and sold to tourists. Every Saturday evening, the local people gather in the town for a love market, where young people sing folk songs and meet each other. Tourists who visit Sa Pa can stay in a stilt house, try local specialties and learn about the daily life of the villagers. If tourists respect local customs, they will have a wonderful experience."
+      },
+      { num: 35, kind: "mcq", q: "35. Where is Sa Pa?", opts: ["A. In the mountains of Lao Cai Province", "B. In the Mekong Delta", "C. In the Central Highlands", "D. On the coast of Viet Nam"], ans: 0, exp: "Câu đầu tiên: 'Sa Pa is a town in the mountains of Lao Cai Province...'" },
+      { num: 36, kind: "mcq", q: "36. What do the villagers grow on their terraced fields?", opts: ["A. Fruit and flowers", "B. Tea and coffee", "C. Bamboo and rubber", "D. Rice and maize"], ans: 3, exp: "Trong bài: 'They grow rice and maize on terraced fields...'" },
+
+      {
+        type: "passage",
+        text: "The Hmong People\n(37) ________ . They live mainly in the mountainous areas of northern Viet Nam, such as Ha Giang, Lao Cai and Son La. The Hmong are mostly farmers who grow rice and maize on terraced fields. (38) ________ . Hmong women weave cloth, and the colourful costumes they make are famous for their elaborate patterns. (39) ________ . Young people often play the khen, a musical instrument made of bamboo, at festivals. Today, many Hmong villages welcome tourists, and (40) ________ , so the traditional culture is preserved.\n\nA. They also raise livestock such as buffaloes, pigs and chickens\nB. Folk music plays an important role in their spiritual life\nC. The Hmong are one of the 54 ethnic groups in Viet Nam\nD. local families earn extra money by selling handmade products to visitors"
+      },
+      { num: 37, kind: "mcq", q: "37. Blank (37):", opts: ["A. They also raise livestock such as buffaloes, pigs and chickens", "B. Folk music plays an important role in their spiritual life", "C. The Hmong are one of the 54 ethnic groups in Viet Nam", "D. local families earn extra money by selling handmade products to visitors"], ans: 2, exp: "Câu mở đầu giới thiệu khái quát về người H'Mông: 'The Hmong are one of the 54 ethnic groups in Viet Nam'." },
+      { num: 38, kind: "mcq", q: "38. Blank (38):", opts: ["A. They also raise livestock such as buffaloes, pigs and chickens", "B. Folk music plays an important role in their spiritual life", "C. The Hmong are one of the 54 ethnic groups in Viet Nam", "D. local families earn extra money by selling handmade products to visitors"], ans: 0, exp: "Tiếp nối ý trồng trọt là chăn nuôi gia súc: 'They also raise livestock such as buffaloes, pigs and chickens'." },
+      { num: 39, kind: "mcq", q: "39. Blank (39):", opts: ["A. They also raise livestock such as buffaloes, pigs and chickens", "B. Folk music plays an important role in their spiritual life", "C. The Hmong are one of the 54 ethnic groups in Viet Nam", "D. local families earn extra money by selling handmade products to visitors"], ans: 1, exp: "Dẫn sang ý về nhạc cụ khèn ở câu sau: 'Folk music plays an important role in their spiritual life'." },
+      { num: 40, kind: "mcq", q: "40. Blank (40):", opts: ["A. They also raise livestock such as buffaloes, pigs and chickens", "B. Folk music plays an important role in their spiritual life", "C. The Hmong are one of the 54 ethnic groups in Viet Nam", "D. local families earn extra money by selling handmade products to visitors"], ans: 3, exp: "Nối với vế du lịch và bảo tồn văn hóa: 'local families earn extra money by selling handmade products to visitors'." }
+    ]
+  },
+
+  // ==================== ĐỀ SỐ 4 (40 câu) ====================
+  {
+    id: 4,
+    title: "Đề số 4",
+    desc: "40 câu (60 phút) • Chủ đề: Tết Trung thu, Văn hóa bàn ăn & Lễ hội truyền thống",
+    blocks: [
+      { type: "part", title: "PART I. LISTENING (Questions 1 – 10)" },
+      {
+        type: "audio",
+        title: "Listening 1 (Questions 1 – 5): Listen to a talk about the Mid-Autumn Festival.",
+        file: "DE 4 LISTENING 1.wav",
+        transcript: "Hello, I'm Nam. Today I'd like to talk about the Mid-Autumn Festival in my neighbourhood. This festival takes place on the fifteenth day of the eighth lunar month, when the moon is full and bright. In the afternoon, children in my street gather in the yard of the communal house. They carry colourful lanterns in the shapes of stars and carp. At about seven o'clock, a group of young dancers performs the unicorn dance, and the festival goers clap their hands and cheer. After that, an old man from our street tells the story of Cuoi and the Moon. Then everybody enjoys mooncakes and tea. I like this festival because it creates a warm atmosphere, and it brings neighbours closer. Next year, I will join the lantern-making contest because I want to win a prize."
+      },
+      { num: 1, kind: "mcq", q: "1. When does the Mid-Autumn Festival take place?", opts: ["A. On the fifteenth day of the eighth lunar month", "B. On the twenty-third day of the twelfth lunar month", "C. On the fifteenth day of the first lunar month", "D. On the fifth day of the fifth lunar month"], ans: 0, exp: "Trong bài: 'This festival takes place on the fifteenth day of the eighth lunar month...'" },
+      { num: 2, kind: "mcq", q: "2. Where do the children in the speaker's street gather?", opts: ["A. In the park", "B. In the yard of the communal house", "C. At the riverside", "D. In the school yard"], ans: 1, exp: "Trong bài: '...children in my street gather in the yard of the communal house.'" },
+      { num: 3, kind: "mcq", q: "3. What shapes are the children's lanterns?", opts: ["A. Stars and carp", "B. Dragons and unicorns", "C. Flowers and birds", "D. Moons and suns"], ans: 0, exp: "Trong bài: 'They carry colourful lanterns in the shapes of stars and carp.'" },
+      { num: 4, kind: "mcq", q: "4. What happens at about seven o'clock?", opts: ["A. An old man tells a story.", "B. The children make lanterns.", "C. Everybody eats mooncakes.", "D. Young dancers perform the unicorn dance."], ans: 3, exp: "Trong bài: 'At about seven o'clock, a group of young dancers performs the unicorn dance...'" },
+      { num: 5, kind: "mcq", q: "5. What does the speaker plan to do next year?", opts: ["A. Tell a story to children", "B. Join a lantern-making contest", "C. Watch the unicorn dance", "D. Make mooncakes for neighbours"], ans: 1, exp: "Câu cuối: 'Next year, I will join the lantern-making contest because I want to win a prize.'" },
+
+      {
+        type: "audio",
+        title: "Listening 2 (Questions 6 – 10): Listen to a talk about table manners and fill in each blank with ONE word.",
+        file: "DE 4 LISTENING 2.wav",
+        transcript: "Good morning, everyone. Today I'd like to talk about table manners in Vietnamese families. For us, a meal is a good chance for family bonding. First, before eating, children should invite their grandparents and parents to eat first. We eat with chopsticks, and we never stick them into a bowl of rice because it looks like the incense sticks we use when we worship our ancestors. The dishes are usually put in the middle of the table, so we share fish, vegetables and soup. It is polite to pick food for the elders. When we finish, we put our chopsticks on the bowl and tell the cook that the food is delicious. At the weekend, a meal can last about two hours because we like chatting."
+      },
+      { num: 6, kind: "fill", q: "6. Before eating, children should ____________ the elders to eat first.", accept: ["invite"], displayAns: "invite", exp: "Trong bài nghe: '...children should invite their grandparents and parents to eat first.'" },
+      { num: 7, kind: "fill", q: "7. People never stick their chopsticks into a bowl of ____________.", accept: ["rice"], displayAns: "rice", exp: "Trong bài nghe: '...we never stick them into a bowl of rice...'" },
+      { num: 8, kind: "fill", q: "8. The family shares fish, vegetables and ____________ in the middle of the table.", accept: ["soup"], displayAns: "soup", exp: "Trong bài nghe: '...so we share fish, vegetables and soup.'" },
+      { num: 9, kind: "fill", q: "9. At the end of the meal, people say that the food is ____________.", accept: ["delicious"], displayAns: "delicious", exp: "Trong bài nghe: '...tell the cook that the food is delicious.'" },
+      { num: 10, kind: "fill", q: "10. A meal at the weekend can last about ____________ hours.", accept: ["2", "two"], displayAns: "two (2)", exp: "Trong bài nghe: 'At the weekend, a meal can last about two hours...'" },
+
+      { type: "part", title: "PART II. LANGUAGE AND READING (Questions 11 – 40)" },
+      { num: 11, kind: "mcq", q: "11. Pronunciation – Choose the word whose underlined part differs in pronunciation:", opts: ["A. band", "B. banner", "C. monk", "D. unique"], ans: 2, exp: "monk có âm /ŋ/; band, banner, unique có âm /n/." },
+      { num: 12, kind: "mcq", q: "12. Pronunciation – Choose the word whose underlined part differs in pronunciation:", opts: ["A. ceremony", "B. custom", "C. school", "D. costume"], ans: 0, exp: "ceremony phát âm âm đầu /s/; custom, school, costume phát âm /k/." },
+      { num: 13, kind: "mcq", q: "13. Primary Stress – Choose the word with a different stress position:", opts: ["A. specialty", "B. elaborate", "C. ornament", "D. architecture"], ans: 1, exp: "elaborate /ɪˈlæbərət/ nhấn âm 2; specialty, ornament, architecture nhấn âm 1." },
+      { num: 14, kind: "mcq", q: "14. Primary Stress – Choose the word with a different stress position:", opts: ["A. experience", "B. interact", "C. independent", "D. artisan"], ans: 0, exp: "experience /ɪkˈspɪəriəns/ nhấn âm 2; các từ còn lại nhấn âm 3 hoặc âm 1." },
+      { num: 15, kind: "mcq", q: "15. I had rice and chicken for ________ dinner last night.", opts: ["A. a", "B. X (no article)", "C. an", "D. the"], ans: 1, exp: "Trước tên các bữa ăn nói chung (for dinner/lunch/breakfast) không dùng mạo từ." },
+      { num: 16, kind: "mcq", q: "16. It is the custom for children ________ their grandparents with a New Year's wish.", opts: ["A. greeted", "B. to greet", "C. greeting", "D. greet"], ans: 1, exp: "Cấu trúc: It is the custom for sb to V (đó là phong tục cho ai làm gì)." },
+      { num: 17, kind: "mcq", q: "17. Does your family have the custom of ________ banh chung at Tet?", opts: ["A. made", "B. making", "C. make", "D. to make"], ans: 1, exp: "have the custom of + V-ing → making." },
+      { num: 18, kind: "mcq", q: "18. ________ lantern is this? – It's Lan's.", opts: ["A. Whose", "B. Who", "C. Who's", "D. Which"], ans: 0, exp: "Whose + N: hỏi sở hữu (Chiếc đèn lồng này của ai?)." },
+
+      {
+        type: "passage",
+        text: "📢 Announcement: Join Our Spring Festival!\nDear students,\nSpring Festival is (19) ________ most important festival of the year in Viet Nam. It is the custom (20) ________ families to clean their houses and make offerings to their ancestors. At our school festival, you can see a lantern show and take part in a lantern-making (21) ________ for everyone. If you (22) ________ to join us, please sign up at the school office before Friday."
+      },
+      { num: 19, kind: "mcq", q: "19. Blank (19):", opts: ["A. more", "B. much", "C. the", "D. many"], ans: 2, exp: "So sánh nhất: the most important festival." },
+      { num: 20, kind: "mcq", q: "20. Blank (20):", opts: ["A. of", "B. with", "C. for", "D. to"], ans: 2, exp: "Cấu trúc: It is the custom for sb to V." },
+      { num: 21, kind: "mcq", q: "21. Blank (21):", opts: ["A. contest", "B. contests", "C. contesting", "D. contestant"], ans: 0, exp: "Sau mạo từ 'a' cần danh từ số ít → contest (cuộc thi)." },
+      { num: 22, kind: "mcq", q: "22. Blank (22):", opts: ["A. wanted", "B. will want", "C. want", "D. would want"], ans: 2, exp: "Mệnh đề 'if' loại 1 với chủ ngữ 'you' → want." },
+
+      { num: 23, kind: "mcq", q: "23. Put the sentences (a-c) in the correct order to make a logical text:\nTable manners are an important part of Vietnamese culture. ________\na. Finally, when everyone has finished, we thank the cook and help to clean the table.\nb. Firstly, children should invite the elders to eat before they start.\nc. Then, they should avoid making loud noises or talking with a full mouth.", opts: ["A. b-c-a", "B. b-a-c", "C. c-b-a", "D. a-b-c"], ans: 0, exp: "Trình tự từ nối: Firstly (b) → Then (c) → Finally (a)." },
+      { num: 24, kind: "mcq", q: "24. Choose the sentence that you can end the text (in Question 23) most appropriately:", opts: ["A. Nobody should follow these manners.", "B. These simple manners show respect and make the meal more enjoyable.", "C. Most people prefer eating alone in a hurry.", "D. So we need to buy more chopsticks."], ans: 1, exp: "Câu kết nêu ý nghĩa của phép lịch sự trên bàn ăn." },
+      { num: 25, kind: "mcq", q: "25. Closest meaning: There is a tradition that Vietnamese people worship their ancestors at Tet.", opts: ["A. Vietnamese people break with tradition by worshipping their ancestors at Tet.", "B. Vietnamese people follow the tradition of worship their ancestors at Tet.", "C. Vietnamese people follow the tradition of worshipping their ancestors at Tet.", "D. Vietnamese people are not allowed to worship their ancestors at Tet."], ans: 2, exp: "follow the tradition of + V-ing = theo truyền thống làm gì." },
+      { num: 26, kind: "mcq", q: "26. Closest meaning: Take an umbrella, or you will get wet.", opts: ["A. If you don't take an umbrella, you will get wet.", "B. Unless you don't take an umbrella, you will get wet.", "C. If you didn't take an umbrella, you will get wet.", "D. If you take an umbrella, you will get wet."], ans: 0, exp: "Take an umbrella, or ... = If you don't take an umbrella, ..." },
+      { num: 27, kind: "mcq", q: "27. Sentence building: children / carry / lanterns / enjoy / unicorn dance / Mid-Autumn Festival", opts: ["A. Children carry lanterns and enjoying the unicorn dance at the Mid-Autumn Festival.", "B. The children carry lantern and enjoy unicorn dance at Mid-Autumn Festival.", "C. Children carries lanterns and enjoy the unicorn dance at the Mid-Autumn Festival.", "D. Children carry lanterns and enjoy the unicorn dance at the Mid-Autumn Festival."], ans: 3, exp: "Hai động từ song song với chủ ngữ số nhiều 'Children': carry ... and enjoy ... at the Mid-Autumn Festival." },
+      { num: 28, kind: "mcq", q: "28. Sentence building: how many / people / there / your family", opts: ["A. How many peoples are there in your family?", "B. How many people there are in your family?", "C. How many people are there in your family?", "D. How much people are there in your family?"], ans: 2, exp: "'people' đã là danh từ số nhiều → How many people are there in your family?" },
+      { num: 29, kind: "mcq", q: "29. What is the meaning of the sign below?", sign: { icon: "📵", text: "NO MOBILE PHONES" }, opts: ["A. Mobile phones are sold here.", "B. You can make phone calls here.", "C. You must answer your phone quickly.", "D. You are not allowed to use mobile phones here."], ans: 3, exp: "Biển báo không được phép sử dụng điện thoại di động." },
+      { num: 30, kind: "mcq", q: "30. What is the meaning of the notice below?", notice: "⚠ NOTICE\nLantern-Making Contest\nSunday, 8 a.m. – School hall\nContestants must register before Friday.", opts: ["A. Only visitors can watch the contest.", "B. People who want to take part must register before Friday.", "C. The contest will take place on Friday.", "D. Everyone can join the contest without registering."], ans: 1, exp: "'Contestants must register before Friday' = người muốn tham gia phải đăng ký trước thứ Sáu." },
+
+      {
+        type: "passage",
+        text: "On the 23rd day of the twelfth lunar month, Vietnamese people (31) ________ a ceremony to send the Kitchen Gods to Heaven. According to tradition, the Kitchen Gods (32) ________ on the back of a carp to report on the family's life. Families prepare offerings such as flowers, fruit and sweets, and then (33) ________ the carp into a river or a pond. They believe that (34) ________ the family does this properly, the Kitchen Gods will bring them good luck."
+      },
+      { num: 31, kind: "mcq", q: "31. Blank (31):", opts: ["A. hold", "B. take", "C. grow", "D. play"], ans: 0, exp: "hold a ceremony = tổ chức nghi lễ." },
+      { num: 32, kind: "mcq", q: "32. Blank (32):", opts: ["A. to travel", "B. travel", "C. travelling", "D. travels"], ans: 1, exp: "'the Kitchen Gods' (các vị Táo Quân - số nhiều) ở hiện tại đơn → travel." },
+      { num: 33, kind: "mcq", q: "33. Blank (33):", opts: ["A. release", "B. raise", "C. preserve", "D. hold"], ans: 0, exp: "release the carp = thả cá chép." },
+      { num: 34, kind: "mcq", q: "34. Blank (34):", opts: ["A. because", "B. although", "C. if", "D. unless"], ans: 2, exp: "Câu điều kiện loại 1: if the family does this properly, the Kitchen Gods will..." },
+
+      {
+        type: "passage",
+        text: "The Hung Kings' Temple Festival is one of the most important festivals in Viet Nam. It takes place on the tenth day of the third lunar month in Phu Tho Province. People believe that the Hung Kings were the first kings of our country, so Vietnamese people worship them as their ancestors. Millions of visitors come to the temple every year to offer incense and flowers. They also join in many folk activities, such as listening to folk songs and watching traditional games. The festival is an occasion for people to remember their roots. Since 2007, the festival day has been an official public holiday."
+      },
+      { num: 35, kind: "mcq", q: "35. When does the Hung Kings' Temple Festival take place?", opts: ["A. On the third day of the tenth lunar month", "B. On the fifteenth day of the eighth lunar month", "C. On the tenth day of the third lunar month", "D. On the tenth day of the first lunar month"], ans: 2, exp: "Trong bài: 'It takes place on the tenth day of the third lunar month...'" },
+      { num: 36, kind: "mcq", q: "36. Where is the festival held?", opts: ["A. In Phu Tho Province", "B. In Hue", "C. In Lao Cai Province", "D. In Ha Noi"], ans: 0, exp: "Trong bài: '...in Phu Tho Province.'" },
+
+      {
+        type: "passage",
+        text: "Tet – The Vietnamese Lunar New Year\nTet is the most important festival in Viet Nam. (37) ________ . Before Tet, families clean their houses and buy ornamental trees such as peach blossoms and kumquat trees. (38) ________ . On New Year's Eve, family members gather for a reunion dinner and wait for the first moment of the new year. During the first days of Tet, (39) ________ , and the adults give lucky money to the children. Many people also visit pagodas to pray for good health and luck. According to tradition, (40) ________ , because it may bring bad luck for the whole year.\n\nA. nobody should sweep the floor on the first day of the new year\nB. people visit their relatives and wish each other a happy new year\nC. It usually takes place in late January or early February\nD. On the 23rd day of the twelfth lunar month, people make offerings to the Kitchen Gods"
+      },
+      { num: 37, kind: "mcq", q: "37. Blank (37):", opts: ["A. nobody should sweep the floor on the first day of the new year", "B. people visit their relatives and wish each other a happy new year", "C. It usually takes place in late January or early February", "D. On the 23rd day of the twelfth lunar month, people make offerings to the Kitchen Gods"], ans: 2, exp: "Nêu thời gian diễn ra Tết sau câu giới thiệu mở đầu: 'It usually takes place in late January or early February'." },
+      { num: 38, kind: "mcq", q: "38. Blank (38):", opts: ["A. nobody should sweep the floor on the first day of the new year", "B. people visit their relatives and wish each other a happy new year", "C. It usually takes place in late January or early February", "D. On the 23rd day of the twelfth lunar month, people make offerings to the Kitchen Gods"], ans: 3, exp: "Mốc thời gian trước Giao thừa (23 tháng Chạp): 'On the 23rd day of the twelfth lunar month, people make offerings to the Kitchen Gods'." },
+      { num: 39, kind: "mcq", q: "39. Blank (39):", opts: ["A. nobody should sweep the floor on the first day of the new year", "B. people visit their relatives and wish each other a happy new year", "C. It usually takes place in late January or early February", "D. On the 23rd day of the twelfth lunar month, people make offerings to the Kitchen Gods"], ans: 1, exp: "Hoạt động những ngày đầu năm mới: 'people visit their relatives and wish each other a happy new year'." },
+      { num: 40, kind: "mcq", q: "40. Blank (40):", opts: ["A. nobody should sweep the floor on the first day of the new year", "B. people visit their relatives and wish each other a happy new year", "C. It usually takes place in late January or early February", "D. On the 23rd day of the twelfth lunar month, people make offerings to the Kitchen Gods"], ans: 0, exp: "Điều kiêng kỵ ngày mùng 1 để tránh xui xẻo: 'nobody should sweep the floor on the first day of the new year'." }
+    ]
+  },
+
+  // ==================== ĐỀ SỐ 5 (40 câu) ====================
+  {
+    id: 5,
+    title: "Đề số 5",
+    desc: "40 câu (60 phút) • Chủ đề: Lối sống người Inuit & Học tập thời hiện đại",
+    blocks: [
+      { type: "part", title: "PART I. LISTENING (Questions 1 – 10)" },
+      {
+        type: "audio",
+        title: "Listening 1 (Questions 1 – 5): Listen to a talk about the Inuit lifestyle.",
+        file: "DE 5 LISTENING 1.wav",
+        transcript: "Hello everyone. Today I'm going to talk about the lifestyle of the Inuit, who live in the Arctic areas of Canada and Greenland. Winters there are long and extremely cold, so the Inuit have created a special way of life. In the past, hunters built igloos from blocks of snow when they travelled far from home. Today, most Inuit families live in modern wooden houses. For transport, people used to travel by dogsled. A musher stands at the back and controls a team of dogs. Now many people use snowmobiles, but dogsled races are still held every year to keep the tradition alive. Fish and seal meat are their staple food, and they often eat it fresh. Children go to school, and during long winter days, they can also take online lessons. I think the Inuit lifestyle will change more in the future, but they will try to maintain their culture."
+      },
+      { num: 1, kind: "mcq", q: "1. Where do the Inuit live?", opts: ["A. In tropical rainforests", "B. In the Arctic areas", "C. In desert areas", "D. In coastal cities"], ans: 1, exp: "Trong bài: '...the Inuit, who live in the Arctic areas of Canada and Greenland.'" },
+      { num: 2, kind: "mcq", q: "2. What did hunters build from blocks of snow in the past?", opts: ["A. Dogsleds", "B. Snowmobiles", "C. Wooden houses", "D. Igloos"], ans: 3, exp: "Trong bài: 'In the past, hunters built igloos from blocks of snow...'" },
+      { num: 3, kind: "mcq", q: "3. Who controls the team of dogs?", opts: ["A. A musher", "B. An artisan", "C. A monk", "D. A farmer"], ans: 0, exp: "Trong bài: 'A musher stands at the back and controls a team of dogs.'" },
+      { num: 4, kind: "mcq", q: "4. What is the staple food of the Inuit?", opts: ["A. Bread and cheese", "B. Corn and beans", "C. Rice and vegetables", "D. Fish and seal meat"], ans: 3, exp: "Trong bài: 'Fish and seal meat are their staple food...'" },
+      { num: 5, kind: "mcq", q: "5. What does the speaker think about the Inuit lifestyle?", opts: ["A. It is the same as city life.", "B. It will disappear in a few years.", "C. It will change, but the Inuit will try to maintain their culture.", "D. It will never change in the future."], ans: 2, exp: "Câu cuối: 'I think the Inuit lifestyle will change more in the future, but they will try to maintain their culture.'" },
+
+      {
+        type: "audio",
+        title: "Listening 2 (Questions 6 – 10): Listen to a talk about online learning and fill in each blank with ONE word.",
+        file: "DE 5 LISTENING 2.wav",
+        transcript: "Hello everyone, my name is Mai. Today I'd like to share my experience of online learning. I started an online English course in September. I have lessons on Tuesday and Thursday evenings, and each lesson lasts sixty minutes. I use my laptop to join the class, and I always turn on my camera so the teacher can see me. In every lesson, we practise speaking, and the teacher gives us a short test at the end. Online learning saves me a lot of time because I don't have to travel to school. However, I still prefer offline classes because I can interact with my friends directly. I think I will continue this course next year. If I get high marks in the final test, my teacher will give me a prize."
+      },
+      { num: 6, kind: "fill", q: "6. Mai has lessons on Tuesday and ____________ evenings.", accept: ["thursday"], displayAns: "Thursday", exp: "Trong bài nghe: 'I have lessons on Tuesday and Thursday evenings...'" },
+      { num: 7, kind: "fill", q: "7. Each lesson lasts ____________ minutes.", accept: ["60", "sixty"], displayAns: "sixty (60)", exp: "Trong bài nghe: '...and each lesson lasts sixty minutes.'" },
+      { num: 8, kind: "fill", q: "8. She uses her ____________ to join the class.", accept: ["laptop"], displayAns: "laptop", exp: "Trong bài nghe: 'I use my laptop to join the class...'" },
+      { num: 9, kind: "fill", q: "9. At the end of each lesson, the teacher gives a short ____________.", accept: ["test"], displayAns: "test", exp: "Trong bài nghe: '...and the teacher gives us a short test at the end.'" },
+      { num: 10, kind: "fill", q: "10. If she gets high marks in the final test, she will get a ____________.", accept: ["prize"], displayAns: "prize", exp: "Trong bài nghe: '...my teacher will give me a prize.'" },
+
+      { type: "part", title: "PART II. LANGUAGE AND READING (Questions 11 – 40)" },
+      { num: 11, kind: "mcq", q: "11. Pronunciation – Choose the word whose underlined part differs in pronunciation:", opts: ["A. brown", "B. bring", "C. bread", "D. pray"], ans: 3, exp: "pray bắt đầu bằng phụ âm đôi /pr/; brown, bring, bread bắt đầu bằng /br/." },
+      { num: 12, kind: "mcq", q: "12. Pronunciation – Choose the word whose underlined part differs in pronunciation:", opts: ["A. gong", "B. new", "C. gnat", "D. know"], ans: 0, exp: "gong có âm mũi /ŋ/; new, gnat, know có âm /n/." },
+      { num: 13, kind: "mcq", q: "13. Primary Stress – Choose the word with a different stress position:", opts: ["A. lifestyle", "B. avoid", "C. revive", "D. maintain"], ans: 0, exp: "lifestyle /ˈlaɪfstaɪl/ nhấn âm 1; avoid, revive, maintain nhấn âm 2." },
+      { num: 14, kind: "mcq", q: "14. Primary Stress – Choose the word with a different stress position:", opts: ["A. nomadic", "B. cuisine", "C. tribal", "D. offline"], ans: 2, exp: "tribal /ˈtraɪbl/ nhấn âm 1; nomadic, cuisine, offline nhấn âm 2." },
+      { num: 15, kind: "mcq", q: "15. If we ________ online, we will save a lot of travelling time.", opts: ["A. will study", "B. would study", "C. studied", "D. study"], ans: 3, exp: "Mệnh đề 'if' loại 1 chia hiện tại đơn → study." },
+      { num: 16, kind: "mcq", q: "16. My brother is very ________; he doesn't depend on his parents for money.", opts: ["A. independent", "B. independently", "C. independence", "D. dependent"], ans: 0, exp: "Sau 'is very' cần tính từ chỉ tính cách tự lập → independent." },
+      { num: 17, kind: "mcq", q: "17. In many Asian countries, rice is the ________ food.", opts: ["A. staple", "B. folk", "C. tribal", "D. native"], ans: 0, exp: "staple food = lương thực chính." },
+      { num: 18, kind: "mcq", q: "18. ________ the weather is bad, the dogsled race will be cancelled.", opts: ["A. If", "B. Although", "C. Because", "D. Unless"], ans: 0, exp: "Câu điều kiện loại 1: If the weather is bad, ... will be cancelled." },
+
+      {
+        type: "passage",
+        text: "📢 Announcement: Our New Online Learning Club\nDear students,\nOur school (19) ________ an online learning club next month. You will (20) ________ how to use apps and join live lessons from home. Online learning is (21) ________ convenient than going to school every day, but you should also meet your friends (22) ________ you want to improve your communication skills."
+      },
+      { num: 19, kind: "mcq", q: "19. Blank (19):", opts: ["A. will open", "B. opening", "C. opened", "D. open"], ans: 0, exp: "Dấu hiệu 'next month' dùng thì tương lai đơn → will open." },
+      { num: 20, kind: "mcq", q: "20. Blank (20):", opts: ["A. learning", "B. to learn", "C. learned", "D. learn"], ans: 3, exp: "Sau 'will' dùng động từ nguyên thể → learn." },
+      { num: 21, kind: "mcq", q: "21. Blank (21):", opts: ["A. more", "B. much", "C. many", "D. most"], ans: 0, exp: "So sánh hơn với tính từ dài 'convenient' (có 'than' phía sau) → more." },
+      { num: 22, kind: "mcq", q: "22. Blank (22):", opts: ["A. so", "B. because", "C. unless", "D. if"], ans: 3, exp: "if you want to improve... (nếu bạn muốn cải thiện kỹ năng giao tiếp)." },
+
+      { num: 23, kind: "mcq", q: "23. Put the sentences (a-c) in the correct order to make a logical text:\nStreet food is an important part of Vietnamese cuisine. ________\na. Besides, it is cheap, so people of all ages can enjoy it every day.\nb. Firstly, it is served at roadsides and markets, so it is easy to find.\nc. Finally, many foreign tourists also want to try it to experience local life.", opts: ["A. a-c-b", "B. b-c-a", "C. c-a-b", "D. b-a-c"], ans: 3, exp: "Trình tự từ nối: Firstly (b) → Besides (a) → Finally (c)." },
+      { num: 24, kind: "mcq", q: "24. Choose the sentence that can end the text (in Question 23) most appropriately:", opts: ["A. In conclusion, street food is more expensive than restaurant food.", "B. That is why street food is loved by both local people and visitors.", "C. As a result, street food will disappear soon.", "D. Nobody enjoys eating at the roadside."], ans: 1, exp: "Câu kết tổng hợp hợp lý: Đó là lý do ẩm thực đường phố được cả người dân địa phương và du khách yêu thích." },
+      { num: 25, kind: "mcq", q: "25. Closest meaning: Who does this handmade pottery belong to?", opts: ["A. Whose handmade pottery is?", "B. Which is this handmade pottery?", "C. Whose does this handmade pottery?", "D. Whose is this handmade pottery?"], ans: 3, exp: "Who does X belong to? = Whose is X?" },
+      { num: 26, kind: "mcq", q: "26. Closest meaning: If you don't leave now, you will miss the last bus.", opts: ["A. Unless you left now, you will miss the last bus.", "B. If you leave now, you will miss the last bus.", "C. Unless you leave now, you will miss the last bus.", "D. Unless you don't leave now, you will miss the last bus."], ans: 2, exp: "If you don't leave = Unless you leave." },
+      { num: 27, kind: "mcq", q: "27. Sentence building: I / think / online learning / become / more popular / future", opts: ["A. I think online learning will become more popular in the future.", "B. I think online learning will become popular more in the future.", "C. I think online learning will becomes more popular in the future.", "D. I think online learning is will become more popular in the future."], ans: 0, exp: "think + will + V nguyên thể; 'in the future'." },
+      { num: 28, kind: "mcq", q: "28. Sentence building: if / it / not / rain / tomorrow / we / go / camping / mountains", opts: ["A. If it won't rain tomorrow, we go camping in the mountains.", "B. If it doesn't rain tomorrow, we will go camping in the mountains.", "C. If it not rain tomorrow, we will go camping in the mountains.", "D. If it doesn't rain tomorrow, we go camping in mountains."], ans: 1, exp: "Điều kiện loại 1 phủ định với chủ ngữ 'it': If it doesn't rain..., we will go..." },
+      { num: 29, kind: "mcq", q: "29. What is the meaning of the sign below?", sign: { icon: "⛔", text: "NO ENTRY" }, opts: ["A. You can go in if you like.", "B. You must not go in.", "C. You should turn right.", "D. You must go in quickly."], ans: 1, exp: "Biển báo cấm đi vào (No entry) → You must not go in." },
+      { num: 30, kind: "mcq", q: "30. What is the meaning of the notice below?", notice: "⚠ NOTICE\nPottery Village Tour\nMake your own pottery with local artisans.\nTours start at 9 a.m. If it rains, the tour will be cancelled.", opts: ["A. The tour will not take place on a rainy day.", "B. The tour will start later if it rains.", "C. The tour starts in the afternoon.", "D. Visitors can only watch the artisans work."], ans: 0, exp: "'If it rains, the tour will be cancelled' = chuyến tham quan sẽ không diễn ra vào ngày mưa." },
+
+      {
+        type: "passage",
+        text: "Mr Hung is an artisan in Bat Trang pottery village near Ha Noi. He (31) ________ up at five o'clock every morning to prepare the clay. By seven, he is already (32) ________ pottery with his hands. Each of his pots is very (33) ________ because it is handmade. He believes that if more young people learn this job, the craft (34) ________ disappear."
+      },
+      { num: 31, kind: "mcq", q: "31. Blank (31):", opts: ["A. get", "B. got", "C. getting", "D. gets"], ans: 3, exp: "Thói quen hàng ngày ('every morning') với chủ ngữ 'He' → gets." },
+      { num: 32, kind: "mcq", q: "32. Blank (32):", opts: ["A. makes", "B. making", "C. made", "D. make"], ans: 1, exp: "Thì hiện tại tiếp diễn: is + V-ing → making." },
+      { num: 33, kind: "mcq", q: "33. Blank (33):", opts: ["A. valuing", "B. valuable", "C. valuably", "D. value"], ans: 1, exp: "Sau 'is very' cần tính từ → valuable (có giá trị)." },
+      { num: 34, kind: "mcq", q: "34. Blank (34):", opts: ["A. hasn't", "B. didn't", "C. isn't", "D. won't"], ans: 3, exp: "Điều kiện loại 1: If + hiện tại đơn, S + won't + V." },
+
+      {
+        type: "passage",
+        text: "Online learning has become a common lifestyle for many students in Viet Nam. With a laptop or a smartphone and an internet connection, students can attend lessons from anywhere. It saves travelling time, and students can learn at their own speed, so they become more independent. However, online learning also has some disadvantages. Students interact less with their classmates, and some of them lose the habit of getting up early. Many students also spend too much time in front of the screen, which is bad for their eyes. Because of these problems, many schools now combine online and offline lessons. If students manage their time well, this mixed way of learning will bring them good results."
+      },
+      { num: 35, kind: "mcq", q: "35. What do students need to attend online lessons?", opts: ["A. A bike and a helmet", "B. A dogsled and a map", "C. A textbook and a notebook", "D. A laptop or a smartphone and an internet connection"], ans: 3, exp: "Trong bài: 'With a laptop or a smartphone and an internet connection, students can attend lessons...'" },
+      { num: 36, kind: "mcq", q: "36. Why do students become more independent?", opts: ["A. Because they travel alone.", "B. Because they never need teachers.", "C. Because they can learn at their own speed.", "D. Because they live far from home."], ans: 2, exp: "Trong bài: '...students can learn at their own speed, so they become more independent.'" },
+      { num: 37, kind: "mcq", q: "37. What is one disadvantage of online learning mentioned in the passage?", opts: ["A. Teachers cannot use computers.", "B. Students get up too late every day.", "C. Lessons are too cheap.", "D. Students interact less with their classmates."], ans: 3, exp: "Trong bài: 'Students interact less with their classmates...'" },
+      { num: 38, kind: "mcq", q: "38. What do many schools do now?", opts: ["A. They ask students to study at night.", "B. They combine online and offline lessons.", "C. They close their classrooms.", "D. They stop all online lessons."], ans: 1, exp: "Trong bài: '...many schools now combine online and offline lessons.'" },
+      { num: 39, kind: "mcq", q: "39. Which of the following is NOT true according to the passage?", opts: ["A. Online learning always gives students higher marks.", "B. Too much screen time is bad for eyes.", "C. Online learning saves travelling time.", "D. Some students lose the habit of getting up early."], ans: 0, exp: "Bài chỉ nói học kết hợp sẽ mang lại kết quả tốt nếu quản lý thời gian tốt, không nói học online luôn cho điểm cao hơn." },
+      { num: 40, kind: "mcq", q: "40. The word \"common\" in the passage is OPPOSITE in meaning to ________.", opts: ["A. popular", "B. normal", "C. rare", "D. usual"], ans: 2, exp: "common (phổ biến, thông thường) trái nghĩa với rare (hiếm gặp)." }
+    ]
+  }
+];
+
+const LETTERS = ["A", "B", "C", "D"];
+let activeTest = null;
+let answers = {};
+
+function loadStorage() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch { return {}; }
+}
+
+function saveStorage(testId, payload) {
+  const all = loadStorage();
+  all[testId] = payload;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+}
+
+function getQuestions(test) {
+  return test.blocks.filter(b => typeof b.num === "number");
+}
+
+function renderHome() {
+  const list = document.getElementById("test-list");
+  const saved = loadStorage();
+  list.innerHTML = "";
+
+  TESTS.forEach(t => {
+    const qCount = getQuestions(t).length;
+    const rec = saved[t.id];
+    const card = document.createElement("div");
+    card.className = "test-card";
+
+    if (rec) {
+      card.innerHTML = `
+        <div>
+          <span class="badge badge-done">✓ Đã nộp • ${rec.score10} / 10 điểm</span>
+          <h3>${t.title}</h3>
+          <p>${t.desc}</p>
+        </div>
+        <button class="btn btn-review" onclick="openTest(${t.id})">Xem lại bài & Giải thích</button>
+      `;
+    } else {
+      card.innerHTML = `
+        <div>
+          <span class="badge badge-new">${qCount} câu • Làm 1 lần</span>
+          <h3>${t.title}</h3>
+          <p>${t.desc}</p>
+        </div>
+        <button class="btn" onclick="openTest(${t.id})">Bắt đầu làm bài</button>
+      `;
+    }
+    list.appendChild(card);
+  });
+}
+
+function openTest(testId) {
+  activeTest = TESTS.find(t => t.id === testId);
+  if (!activeTest) return;
+
+  const saved = loadStorage()[testId];
+  answers = saved ? { ...saved.answers } : {};
+
+  document.getElementById("home-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  document.getElementById("topbar-title").innerText = activeTest.title;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  renderQuiz(Boolean(saved), saved);
+}
+
+function checkFillCorrect(val, acceptList) {
+  if (!val) return false;
+  const clean = val.trim().toLowerCase().replace(/[.,!?;:]+$/g, "");
+  return acceptList.some(a => a.toLowerCase() === clean);
+}
+
+function renderQuiz(isDone, savedData) {
+  const container = document.getElementById("questions-container");
+  const submitWrap = document.getElementById("submit-wrapper");
+  const summaryBox = document.getElementById("summary-container");
+  const allQs = getQuestions(activeTest);
+
+  container.innerHTML = "";
+
+  activeTest.blocks.forEach(block => {
+    if (block.type === "part") {
+      const h = document.createElement("div");
+      h.className = "part-title";
+      h.innerText = block.title;
+      container.appendChild(h);
+      return;
+    }
+
+    if (block.type === "audio") {
+      const a = document.createElement("div");
+      a.className = "audio-card";
+      a.innerHTML = `
+        <div style="font-weight:700; color:#1e3a8a; font-size:0.93rem;">🎧 ${block.title}</div>
+        <audio controls preload="metadata">
+          <source src="${encodeURI(block.file)}" type="audio/wav">
+          Trình duyệt không hỗ trợ phát file nghe.
+        </audio>
+        ${isDone ? `
+          <details open style="margin-top:10px; background:#fff; padding:10px; border-radius:8px; border:1px solid #bfdbfe;">
+            <summary style="font-weight:700; cursor:pointer; color:#1d4ed8;">📜 Audio Script (Lời thoại bài nghe)</summary>
+            <div style="margin-top:6px; font-size:0.89rem; white-space:pre-line; color:#334155;">${block.transcript}</div>
+          </details>
+        ` : ""}
+      `;
+      container.appendChild(a);
+      return;
+    }
+
+    if (block.type === "passage") {
+      const p = document.createElement("div");
+      p.className = "passage-card";
+      p.innerText = block.text;
+      container.appendChild(p);
+      return;
+    }
+
+    // Question card
+    const userVal = answers[block.num];
+    let isRight = false;
+    if (isDone) {
+      isRight = block.kind === "mcq"
+        ? userVal === block.ans
+        : checkFillCorrect(userVal, block.accept);
+    }
+
+    const qDiv = document.createElement("div");
+    qDiv.className = "q-card" + (isDone ? (isRight ? " is-ok" : " is-err") : "");
+
+    let extraHtml = "";
+    if (block.sign) {
+      extraHtml = `<div class="sign-box"><span style="font-size:2rem;">${block.sign.icon}</span><span>${block.sign.text}</span></div>`;
+    }
+    if (block.notice) {
+      extraHtml = `<div class="notice-card">${block.notice}</div>`;
+    }
+
+    let bodyHtml = "";
+    if (block.kind === "mcq") {
+      bodyHtml = `<div class="opt-list">` + block.opts.map((opt, idx) => {
+        let cls = "opt-item";
+        if (isDone) {
+          if (idx === block.ans) cls += " right-ans";
+          else if (userVal === idx && userVal !== block.ans) cls += " wrong-ans";
+        }
+        return `
+          <label class="${cls}">
+            <input type="radio" name="q_${block.num}" value="${idx}"
+              ${userVal === idx ? "checked" : ""}
+              ${isDone ? "disabled" : ""}
+              onchange="onPick(${block.num}, ${idx})" />
+            <span>${opt}</span>
+          </label>
+        `;
+      }).join("") + `</div>`;
+    } else {
+      bodyHtml = `
+        <input type="text" class="fill-input" placeholder="Nhập 1 từ hoặc số..."
+          value="${userVal ? String(userVal).replace(/"/g, "&quot;") : ""}"
+          ${isDone ? "disabled" : ""}
+          oninput="onType(${block.num}, this.value)" />
+      `;
+    }
+
+    let expHtml = "";
+    if (isDone) {
+      let statusLine = "";
+      if (block.kind === "mcq") {
+        const rightText = block.opts[block.ans];
+        if (userVal === undefined) {
+          statusLine = `<span style="color:#b91c1c; font-weight:700;">⚠️ Bỏ trống</span> — Đáp án đúng: <strong>${rightText}</strong>`;
+        } else if (isRight) {
+          statusLine = `<span style="color:#15803d; font-weight:700;">✓ Chính xác (${LETTERS[block.ans]})</span>`;
+        } else {
+          statusLine = `<span style="color:#b91c1c; font-weight:700;">✗ Sai (Bạn chọn ${LETTERS[userVal]})</span> — Đáp án đúng: <strong>${rightText}</strong>`;
+        }
+      } else {
+        const typed = (userVal || "").trim();
+        if (!typed) {
+          statusLine = `<span style="color:#b91c1c; font-weight:700;">⚠️ Bỏ trống</span> — Đáp án đúng: <strong>${block.displayAns}</strong>`;
+        } else if (isRight) {
+          statusLine = `<span style="color:#15803d; font-weight:700;">✓ Chính xác ("${typed}")</span>`;
+        } else {
+          statusLine = `<span style="color:#b91c1c; font-weight:700;">✗ Sai (Bạn nhập: "${typed}")</span> — Đáp án đúng: <strong>${block.displayAns}</strong>`;
+        }
+      }
+
+      expHtml = `
+        <div class="exp-box">
+          <div>${statusLine}</div>
+          <div style="margin-top:3px; color:#334155;">💡 <em>Giải thích:</em> ${block.exp}</div>
+        </div>
+      `;
+    }
+
+    qDiv.innerHTML = `
+      <div class="q-title">${block.q}</div>
+      ${extraHtml}
+      ${bodyHtml}
+      ${expHtml}
+    `;
+    container.appendChild(qDiv);
+  });
+
+  if (isDone && savedData) {
+    submitWrap.classList.add("hidden");
+    summaryBox.classList.remove("hidden");
+    document.getElementById("topbar-progress").innerText = `Đúng ${savedData.correct}/${allQs.length} câu`;
+
+    const rightChips = [];
+    const wrongChips = [];
+
+    allQs.forEach(q => {
+      const u = savedData.answers[q.num];
+      if (q.kind === "mcq") {
+        if (u === q.ans) {
+          rightChips.push(`<span class="chip-ok">Câu ${q.num} (${LETTERS[q.ans]})</span>`);
+        } else {
+          const pickedLabel = u === undefined ? "bỏ trống" : `chọn ${LETTERS[u]}`;
+          wrongChips.push(`<span class="chip-err">Câu ${q.num}: ${pickedLabel} → đúng ${LETTERS[q.ans]}</span>`);
+        }
+      } else {
+        const typed = (u || "").trim();
+        if (checkFillCorrect(typed, q.accept)) {
+          rightChips.push(`<span class="chip-ok">Câu ${q.num} (${q.displayAns})</span>`);
+        } else {
+          const pickedLabel = typed ? `nhập "${typed}"` : "bỏ trống";
+          wrongChips.push(`<span class="chip-err">Câu ${q.num}: ${pickedLabel} → đúng ${q.displayAns}</span>`);
+        }
+      }
+    });
+
+    summaryBox.innerHTML = `
+      <div class="summary-box">
+        <div class="summary-top">
+          <div class="summary-label">KẾT QUẢ BÀI KIỂM TRA TIẾNG ANH 8 – HK1</div>
+          <div class="summary-score">${savedData.score10} / 10 điểm</div>
+          <div class="summary-sub">Đúng ${savedData.correct} / ${allQs.length} câu</div>
+        </div>
+        <div class="summary-meta">
+          <span>Bài thi: ${activeTest.title}</span>
+          <span>Thời gian nộp: ${savedData.timestamp}</span>
+        </div>
+
+        <div class="chip-group-title" style="color:#15803d;">✅ Các câu làm ĐÚNG (${rightChips.length} câu):</div>
+        <div class="chip-wrap">${rightChips.length ? rightChips.join("") : "<em>Không có câu nào đúng.</em>"}</div>
+
+        <div class="chip-group-title" style="color:#b91c1c;">❌ Các câu làm SAI / BỎ TRỐNG (${wrongChips.length} câu):</div>
+        <div class="chip-wrap">${wrongChips.length ? wrongChips.join("") : "<em>Xuất sắc! Không sai câu nào.</em>"}</div>
+
+        <div style="margin-top:10px; font-size:0.86rem; color:#475569; border-top:1px dashed #cbd5e1; padding-top:8px;">
+          📸 <strong>Học sinh vui lòng chụp màn hình khung kết quả này gửi cho giáo viên.</strong> Kéo xuống dưới để xem chi tiết từng câu và lời giải thích.
+        </div>
+      </div>
+    `;
+  } else {
+    submitWrap.classList.remove("hidden");
+    summaryBox.classList.add("hidden");
+    updateCounter();
+  }
+}
+
+function onPick(num, idx) {
+  answers[num] = idx;
+  updateCounter();
+}
+
+function onType(num, val) {
+  if (val.trim() === "") delete answers[num];
+  else answers[num] = val;
+  updateCounter();
+}
+
+function updateCounter() {
+  const total = getQuestions(activeTest).length;
+  const done = Object.keys(answers).length;
+  document.getElementById("topbar-progress").innerText = `Đã làm: ${done}/${total}`;
+}
+
+function handleSubmit() {
+  const allQs = getQuestions(activeTest);
+  const done = Object.keys(answers).length;
+
+  const msg = done < allQs.length
+    ? `Bạn mới hoàn thành ${done}/${allQs.length} câu. Mỗi đề chỉ được làm 1 lần duy nhất. Bạn có chắc chắn muốn nộp bài không?`
+    : "Xác nhận nộp bài? Sau khi nộp bạn sẽ xem được bảng tổng hợp đúng/sai, giải thích chi tiết và không thể làm lại đề này.";
+
+  if (!confirm(msg)) return;
+
+  let correct = 0;
+  allQs.forEach(q => {
+    const u = answers[q.num];
+    if (q.kind === "mcq" && u === q.ans) correct++;
+    if (q.kind === "fill" && checkFillCorrect(u, q.accept)) correct++;
+  });
+
+  const score10 = ((correct / allQs.length) * 10).toFixed(2).replace(/\.00$/, ".0").replace(/(\.\d)0$/, "$1");
+  const now = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  const timestamp = `${pad(now.getHours())}:${pad(now.getMinutes())} - ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+
+  const payload = {
+    answers: { ...answers },
+    correct,
+    score10,
+    timestamp
+  };
+
+  saveStorage(activeTest.id, payload);
+  renderQuiz(true, payload);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function backHome() {
+  document.querySelectorAll("audio").forEach(a => a.pause());
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("home-screen").classList.remove("hidden");
+  renderHome();
+}
+
+renderHome();
+</script>
+</body>
+</html>
